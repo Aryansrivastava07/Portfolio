@@ -1,339 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>portfolio</title>
+    <title>Aryan Srivastava | Portfolio</title>
+    <meta name="description" content="Interactive portfolio of Aryan Srivastava - full stack developer building responsive products, AI tools, and polished user experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
-    <!-- <link rel="stylesheet" href="../css/enhanced-modular.css"> -->
-    <!-- <link rel="stylesheet" href="res.css"> -->
 </head>
+<body>
+    <cursor class="cursor"></cursor>
+    <div class="cursor_folower"></div>
+    <div class="site_shell">
+        <nav class="topbar">
+            <a class="brand" href="#" aria-label="Aryan Srivastava portfolio">Aryan Srivastava</a>
+            <div class="topbar_actions">
+                <p class="helper_text">Use left and right arrow keys</p>
+                <label for="hamburger-toggle" class="hamburger" aria-label="Open navigation menu">
+                    <input type="checkbox" name="hamburger" class="check" id="hamburger-toggle">
+                    <div class="line-1"></div>
+                    <div class="line-2"></div>
+                    <div class="line-3"></div>
+                </label>
+            </div>
+            <div class="navbar" aria-label="Section navigation">
+                <p data-index="0">About</p>
+                <p data-index="1">Skills</p>
+                <p data-index="2">Projects</p>
+                <p data-index="3">Contact</p>
+                <p data-action="resume">Resume</p>
+                <a href="mailto:aryansrivastava07@gmail.com" class="nav_cta">Let's build</a>
+            </div>
+        </nav>
 
-<body id="body">
-    <nav>
-        <p class="line"> Aryan Srivastava</p>
-        <label for="hambuger" class="hamburger">
-            <input type="checkbox" name="hamburger" class="check" id="checkbox">
-            <div class="line-1"></div>
-            <div class="line-2"></div>
-            <div class="line-3"></div>
-        </label>
-        <div class="navbar">
-            <p onclick="active(0) ">About Me</p>
-            <p onclick="active(1) ">Skills</p>
-            <p onclick="active(2) ">Projects</p>
-            <p onclick="active(3) ">Contact me</p>
-            <p>Resume</p>
-        </div>
+        <main class="container">
+            <button class="arrow left" type="button" aria-label="Previous card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" class="arrow_icon">
+                    <path d="M1.08 5.03a19.07 19.07 0 0 0 7.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 0 1-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47" fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+            </button>
 
-    </nav>
-    <div class="container">
-        <div class="arrow left"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" id="btn">
-                <path
-                    d="M1.08 5.03a19.07 19.07 0 007.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 01-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47"
-                    fill="#000" fill-rule="evenodd"></path>
-            </svg>
-        </div>
-        <div class="content_container">
-            <div class="content">
-                <div class="page home_page" id="page1" data-value="active" onclick="active(0) ">
-                    <img src="../assets/aa.png" alt="my image">
-                    <span class="intro">
-                        <p>
-                        <h2>Hi ,<p class="line">I am Aryan Srivastava</p>
-                        </h2>
-                        <div class="status">
-                            <p>I am a </p>
-                            <p class="status_text ">
-                                <span class="status_tt line">Full Stack Developer</span>
-                                <span class="status_tt line">AI/ML Enthusiast</span>
-                                <span class="status_tt line">Creative Problem Solver</span>
-                            </p>
+            <div class="content_container">
+                <div class="content">
+                    <section class="page home_page" data-value="active" data-theme="home">
+                        <div class="page_header">
+                            <div class="hero_copy">
+                                <p class="intro_kicker">Hi, I am</p>
+                                <h1>Aryan Srivastava</h1>
+                                <div class="status">
+                                    <span>I build</span>
+                                    <span class="status_text">
+                                        <span class="status_tt">full stack products</span>
+                                        <span class="status_tt">AI-powered workflows</span>
+                                        <span class="status_tt">responsive web interfaces</span>
+                                    </span>
+                                </div>
+                                <p class="lede">
+                                    Full stack developer with internship experience at AventIQ and Cloud Analogy, focused on React, Node.js, system reliability, and AI-backed product workflows.
+                                </p>
+                            </div>
+                            <div class="hero_actions">
+                                <a href="mailto:aryansrivastava07@gmail.com" class="primary_action cta_button">Start a conversation <span class="button_arrow">→</span></a>
+                                <button type="button" class="secondary_action cta_button" data-jump="2">View projects <span class="button_arrow">→</span></button>
+                            </div>
+                            <div class="stat_strip">
+                                <article>
+                                    <strong>2 internships</strong>
+                                    <span>AventIQ and Cloud Analogy</span>
+                                </article>
+                                <article>
+                                    <strong>300+</strong>
+                                    <span>LeetCode problems solved, peak rating 1703</span>
+                                </article>
+                                <article>
+                                    <strong>Hackathons</strong>
+                                    <span>Adobe runner-up, SAP top 10, GDSC top 20</span>
+                                </article>
+                            </div>
                         </div>
+                        <div class="hero_visual card_surface">
+                            <div class="visual_copy">
+                                <span class="mini_label">Full stack developer</span>
+                                <h2>Building clean full stack products.</h2>
+                                <p>Frontend, backend, and AI-focused web systems.</p>
+                            </div>
+                            <div id="hero-model" class="model_stage" aria-label="Animated 3D model"></div>
+                            <div class="visual_glow"></div>
+                        </div>
+                    </section>
 
-                        </p>
-                    </span>
-                </div>
-                <div class="skill_page page" data-value="after_active" onclick="active(1) ">
-                    <h2 class="line">MY SKILLS</h2>
-                    <div class="skill_content ">
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1200px-HTML5_logo_and_wordmark.svg.png">
-                            <div class="Skillcard_content">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro nulla dolore perferendis
-                                facere non nisi modi, maxime excepturi voluptate iusto, qui, rem vero saepe vitae et
-                                placeat molestiae optio. Quisquam!
-                                Repellendus atque consectetur, non eum at repellat maiores tempora magni ab dolores
-                                sequi blanditiis nisi ut fugiat laboriosam dolor porro quam beatae ipsam, accusantium
-                                impedit sapiente saepe? Ad, minus hic.
-                            </div>
+                    <section class="page skill_page" data-value="after_active" data-theme="skills">
+                        <div class="section_intro">
+                            <span class="eyebrow">Capabilities</span>
+                            <h2>Stack and strengths aligned with your resume, not placeholder content.</h2>
+                            <p>Frontend, backend, AI tooling, and production workflow experience are now mapped to the technologies and outcomes you actually use.</p>
                         </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1200px-CSS3_logo_and_wordmark.svg.png">
-                            <div class="Skillcard_content">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro nulla dolore perferendis
-                                facere non nisi modi, maxime excepturi voluptate iusto, qui, rem vero saepe vitae et
-                                placeat molestiae optio. Quisquam!
-                                Repellendus atque consectetur, non eum at repellat maiores tempora magni ab dolores
-                                sequi blanditiis nisi ut fugiat laboriosam dolor porro quam beatae ipsam, accusantium
-                                impedit sapiente saepe? Ad, minus hic.
-                            </div>
+                        <div class="skills_grid">
+                            <article class="info_card feature_card accent_teal">
+                                <span class="pill">Frontend</span>
+                                <h3>Responsive product interfaces</h3>
+                                <p>UI work built around React, Tailwind CSS, JavaScript, TypeScript, and clean responsive behavior.</p>
+                                <ul>
+                                    <li>React.js, Tailwind CSS, HTML, CSS</li>
+                                    <li>JavaScript and TypeScript-driven UI flows</li>
+                                    <li>Responsive design and interaction-heavy frontend</li>
+                                </ul>
+                            </article>
+                            <article class="info_card feature_card accent_gold">
+                                <span class="pill">Backend</span>
+                                <h3>Application and API engineering</h3>
+                                <p>Backend work across REST APIs, JWT auth, data modeling, and deployment-oriented system troubleshooting.</p>
+                                <ul>
+                                    <li>Node.js, Express.js, REST APIs</li>
+                                    <li>MongoDB, MySQL, PostgreSQL</li>
+                                    <li>JWT auth, Docker, Redis, WSL workflows</li>
+                                </ul>
+                            </article>
+                            <article class="info_card feature_card accent_purple">
+                                <span class="pill">AI Workflow</span>
+                                <h3>LLM, RAG, and semantic search systems</h3>
+                                <p>Projects focused on real AI utility: NL-to-SQL, complaint routing, relevance improvement, and semantic retrieval.</p>
+                                <ul>
+                                    <li>LLMs, RAG, CAG, semantic search</li>
+                                    <li>Python, FAISS, SentenceTransformers, GROQ API</li>
+                                    <li>Measured gains in accuracy, relevance, and latency</li>
+                                </ul>
+                            </article>
                         </div>
-                        <div class="skill_card">
-                            <img
-                                src="data:image/png;base64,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">
-                            <div class="Skillcard_content">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro nulla dolore perferendis
-                                facere non nisi modi, maxime excepturi voluptate iusto, qui, rem vero saepe vitae et
-                                placeat molestiae optio. Quisquam!
-                                Repellendus atque consectetur, non eum at repellat maiores tempora magni ab dolores
-                                sequi blanditiis nisi ut fugiat laboriosam dolor porro quam beatae ipsam, accusantium
-                                impedit sapiente saepe? Ad, minus hic.
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/1200px-ISO_C%2B%2B_Logo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Object-oriented programming, data structures, algorithms, and competitive programming. 
-                                   Strong foundation in system programming and performance optimization with modern C++ features.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1200px-React-icon.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Component-based architecture, hooks, state management, and modern React development patterns. 
-                                   Building interactive user interfaces with performance optimization and best practices.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Node.js_logo.svg/1200px-Node.js_logo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Server-side JavaScript, RESTful APIs, middleware, and scalable backend applications. 
-                                   Building efficient server applications with asynchronous programming and modern Node.js features.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Data analysis, AI/ML applications, automation scripts, and backend development. 
-                                   Expertise in Python libraries for machine learning, data processing, and web development.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/1200px-Java_programming_language_logo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Enterprise applications, object-oriented design patterns, and robust software development. 
-                                   Strong foundation in Java ecosystem and frameworks for scalable application development.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Kotlin_Icon.png/1200px-Kotlin_Icon.png">
-                            <div class="Skillcard_content">
-                                <p>Modern Android development, concise syntax, and interoperability with Java ecosystems. 
-                                   Building efficient mobile applications with Kotlin's modern language features.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Expressjs.png/1200px-Expressjs.png">
-                            <div class="Skillcard_content">
-                                <p>Fast, minimalist web framework for Node.js with routing, middleware, and API development. 
-                                   Building RESTful services and web applications with Express.js ecosystem.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/MongoDB_Logo.svg/1200px-MongoDB_Logo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>NoSQL database design, document modeling, aggregation pipelines, and scalable data storage. 
-                                   Expertise in MongoDB for modern web applications and data management.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/MySQL_textlogo.svg/1200px-MySQL_textlogo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Relational database design, complex queries, optimization, and data modeling. 
-                                   Strong SQL skills for database management and performance tuning.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://seeklogo.com/images/G/gsap-greensock-logo-8B956A173E-seeklogo.com.png">
-                            <div class="Skillcard_content">
-                                <p>High-performance animations, timeline control, and interactive web experiences. 
-                                   Creating engaging animations and micro-interactions for modern web applications.</p>
-                            </div>
-                        </div>
-                        <div class="skill_card">
-                            <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/1200px-Tailwind_CSS_Logo.svg.png">
-                            <div class="Skillcard_content">
-                                <p>Utility-first CSS framework for rapid UI development and consistent design systems. 
-                                   Building responsive and modern interfaces with Tailwind's utility classes.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trail">
-                        <hr size="3px" color="#464646" width="75%">
-                        <li>
-                            <ul>2019 <div class="baloon">
-                                    <h3>Class 10th - 2019</h3>Completed Class 10th from The Jain World School with 93%. 
-                                    Strong foundation in mathematics and science subjects, sparking initial interest in technology.
-                                </div>
-                            </ul>
-                            <ul>2021 <div class="baloon">
-                                    <h3>Class 12th - 2021</h3>Completed Class 12th from Prabhat Senior Secondary School with 93%. 
-                                    Specialized in PCM stream, building analytical and logical thinking skills.
-                                </div>
-                            </ul>
-                            <ul>2022 <div class="baloon">
-                                    <h3>Started B.Tech CSE - 2022</h3>Started B.Tech in Computer Science and Engineering at GL Bajaj 
-                                    Institute of Technology and Management, Greater Noida. Began programming journey.
-                                </div>
-                            </ul>
-                            <ul>2023 <div class="baloon">
-                                    <h3>SIH Internal Hackathon - 2023</h3>Selected in Smart India Hackathon (SIH) internal hackathon. 
-                                    Developed innovative solutions showcasing technical skills and teamwork.
-                                </div>
-                            </ul>
-                            <ul>2024 <div class="baloon">
-                                    <h3>Devon National Hackathon - 2024</h3>Achieved Top 10 position in Devon National Level Hackathon by Google. 
-                                    Competed against thousands nationwide, demonstrating advanced programming skills.
-                                </div>
-                            </ul>
-                            <ul>2025 <div class="baloon">
-                                    <h3>Adobe Emerge Hackathon - 2025</h3>Secured 3rd position in Adobe Emerge Hackathon. 
-                                    Created cutting-edge solutions using Adobe technologies, recognized for creativity and excellence.
-                                </div>
-                            </ul>
-                        </li>
-                    </div>
-                </div>
-                <div class="project_page page" data-value="inactive" onclick="active(2) ">
-                    <h2 class="line">MY PROJECTS</h2>
-                    <!-- <div class="qual">
-                        <img src="project.webp" style="height:8vh;width:8vh;margin-left:5vh;">
-                        <p>5 </p> <br><br><Br>projects
-                        <img src="experience.webp" style="height:12vh;width:12vh;margin-left:5vh;">
-                        <p>5 </p><br><br><Br>months
-                        <img src="reviews.webp" style="height:12vh;width:12vh;margin-left:5vh;">
-                        <p>0 </p> <br><br><Br>reviews
-                    </div> -->
-                    <div class="project_con">
-                        <div>
-                            <img src="../assets/quizz_craft.png" alt="QuizzCraft - Interactive Quiz Platform"
-                                title="QuizzCraft - Interactive Quiz Platform">
-                            <div class="project_text">Interactive quiz platform with PDF generation, graph analytics, and real-time scoring. Built with React, Node.js, MongoDB, and Tailwind CSS.<br><b>Project link:</b> <a
-                                    href="https://quizz-craft.netlify.app" target="blank">Live Demo</a> | <a
-                                    href="https://github.com/Aryansrivastava07/Quizz-Craft" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/nl_sql.png" alt="NL to SQL Generator - AI-Powered Query Generator"
-                                title="NL to SQL Generator - AI-Powered Query Generator">
-                            <div class="project_text">AI-powered SQL query generator that converts natural language to SQL and automatically corrects syntax errors using GROQ API and FAISS vector search.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/NL_to_SQL" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/airflow.png" alt="Airflow Visualizer - Data Pipeline Tool"
-                                title="Airflow Visualizer - Data Pipeline Tool">
-                            <div class="project_text">Data pipeline visualization tool built with React and Vite for monitoring and managing Apache Airflow workflows.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/airflow-visualizer" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/landing_page.webp"
-                                alt="Custom Browser Homepage - Personalized New Tab"
-                                title="Custom Browser Homepage - Personalized New Tab">
-                            <div class="project_text">Personalized browser homepage with clean design, quick access features, and customizable widgets for enhanced productivity.<br><b>Project link:</b> <a
-                                    href="https://aryansrivastava07.github.io/homepage/"
-                                    target="blank">Live Demo</a> | <a
-                                    href="https://github.com/Aryansrivastava07/landing-page" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/clock.png" alt="CSS Clock Design - Pure CSS Animation"
-                                title="CSS Clock Design - Pure CSS Animation">
-                            <div class="project_text">Animated clock created purely with CSS, showcasing advanced CSS animations, transforms, and creative design techniques.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/clock-by-css" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/studio.png" alt="Aryan Studio - Creative Design Showcase"
-                                title="Aryan Studio - Creative Design Showcase">
-                            <div class="project_text">Creative design studio showcase featuring modern web design, animations, and interactive user experiences with GSAP.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/Aryan-studio" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/ngrs.png" alt="NGRS Platform - Next-Generation System"
-                                title="NGRS Platform - Next-Generation System">
-                            <div class="project_text">Next-generation responsive system with modern architecture and scalable design patterns for web applications.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/NGRS" target="blank">GitHub</a></div>
-                        </div>
-                        <div>
-                            <img src="../assets/title.webp" alt="Interactive Portfolio - This Website"
-                                title="Interactive Portfolio - This Website">
-                            <div class="project_text">This responsive portfolio website featuring carousel navigation, mobile optimization, and modern design with glassmorphism effects and GSAP animations.<br><b>Project link:</b> <a
-                                    href="https://github.com/Aryansrivastava07/Portfolio" target="blank">GitHub</a></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact_page page" data-value="before_active" onclick="active(3) ">
-                    <h2 class="line">CONTACT ME</h2>
-                    <div class="contact_con">
-                        <form action="#" autocomplete="on" target="_top" class="form">
-                            <label for="name" class="label"> Name :</label><input type="text" placeholder="Name"
-                                class="input name" required>
-                            <label for="email" class="label"> Email id :</label><input type="email" placeholder="Email"
-                                class="input email" required>
-                            <label for="number" class="label"> Contact number :</label><input type="tel"
-                                placeholder="contact number" pattern="[0-9]{10}" class="input number">
-                            <label for="query" class="label"> Query/Review : </label><input type="message"
-                                placeholder="Query/Review" class="input message" minlength="20" required></textarea>
+                        <div class="stack_panel card_surface">
                             <div>
-                                <button type="reset" class="submit reset"><img src="../assets/reset.png"
-                                        width="initial-scale" alt="reset" title="reset"></button>
-                                <input type="submit" value="SUBMIT" class="submit" onclick="data()">
+                                <span class="mini_label">Core stack</span>
+                                <h3>Tools you use repeatedly</h3>
                             </div>
-                        </form>
-                        <div class="social">
-                            <h4>Follow me on - </h4>
-                            <div class="media_icon">
-                                <img src="https://cdn-icons-png.flaticon.com/128/2111/2111463.png" alt="instagram">
-                                <img src="https://cdn-icons-png.flaticon.com/128/5968/5968764.png" alt="facebook">
-                                <img src="https://cdn-icons-png.flaticon.com/128/5969/5969020.png" alt="Twitter(X)">
-                                <img src="https://cdn-icons-png.flaticon.com/128/2504/2504923.png" alt="Linkedin">
-                            </div>
-                            <h4>Have a chat with me - </h4>
-                            <div class="chat">
-                                <img src="https://cdn-icons-png.flaticon.com/128/5968/5968841.png" alt="Whatsapp">
-                                <img src="https://cdn-icons-png.flaticon.com/128/2111/2111646.png" alt="Telegram">
+                            <div class="chip_cloud">
+                                <span>JavaScript</span>
+                                <span>TypeScript</span>
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>Express</span>
+                                <span>MongoDB</span>
+                                <span>MySQL</span>
+                                <span>PostgreSQL</span>
+                                <span>Python</span>
+                                <span>JWT Authentication</span>
+                                <span>Docker</span>
+                                <span>Git & GitHub</span>
+                                <span>MongoDB Atlas</span>
+                                <span>WebSockets</span>
+                                <span>RAG</span>
+                                <span>Semantic Search</span>
+                                <span>Tailwind CSS</span>
                             </div>
                         </div>
-                    </div>
+                    </section>
+
+                    <section class="page project_page" data-value="inactive" data-theme="projects">
+                        <div class="section_intro">
+                            <span class="eyebrow">Selected work</span>
+                            <h2>Projects now reflect the outcomes and metrics from your resume.</h2>
+                            <p>Each card is rewritten around stack, measurable impact, and the kind of system work you have actually shipped.</p>
+                        </div>
+                        <div class="projects_grid">
+                            <article class="project_card info_card">
+                                <img src="../assets/quizzify.png" alt="Quizzify project preview">
+                                <div>
+                                    <span class="pill">Quiz Platform</span>
+                                    <h3>Quizz Craft</h3>
+                                    <p>LLM-powered quiz generation from PDFs and videos with 90%+ question relevance, plus real-time scoring and leaderboard support for 1000+ users.</p>
+                                </div>
+                                <div class="project_meta"><span>React</span><span>Node.js</span><span>MongoDB</span><span>LLM</span></div>
+                                <a href="https://github.com/Aryansrivastava07/Quizz-Craft" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/nl_sql.png" alt="NL to SQL project preview">
+                                <div>
+                                    <span class="pill">AI Tool</span>
+                                    <h3>NL to SQL Generator</h3>
+                                    <p>AI-powered NL-to-SQL tool with 95%+ syntactic accuracy, using FAISS and embeddings to improve prompt relevance by 70% and reduce query time by 60%.</p>
+                                </div>
+                                <div class="project_meta"><span>Python</span><span>FAISS</span><span>SentenceTransformers</span><span>GROQ API</span></div>
+                                <a href="https://github.com/Aryansrivastava07/NL_to_SQL" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/ngrs.png" alt="NGRS project preview">
+                                <div>
+                                    <span class="pill">Complaint AI</span>
+                                    <h3>NGRS</h3>
+                                    <p>AI-powered complaint registration and routing system that reduced manual triaging by 70% and classified 1000+ simulated complaints with 90% accuracy.</p>
+                                </div>
+                                <div class="project_meta"><span>OpenAI</span><span>Node.js</span><span>MongoDB</span><span>JavaScript</span></div>
+                                <a href="https://github.com/Aryansrivastava07/NGRS" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/title.webp" alt="Chat_APP project preview">
+                                <div>
+                                    <span class="pill">Realtime Messaging</span>
+                                    <h3>Chat_APP</h3>
+                                    <p>Realtime chat system with Firebase-backed persistence, secure session handling, and optimized WebSocket events that reduced latency by 40%.</p>
+                                </div>
+                                <div class="project_meta"><span>React</span><span>Express</span><span>Socket.IO</span><span>Firebase</span></div>
+                                <a href="https://github.com/Aryansrivastava07/chat-app" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="page contact_page" data-value="before_active" data-theme="contact">
+                        <div class="section_intro">
+                            <span class="eyebrow">Contact</span>
+                            <h2>Open to frontend, full stack, and AI product work.</h2>
+                            <p>Current profile: B.Tech CSE at GL Bajaj, full stack internships, hackathon-heavy background, and practical product execution.</p>
+                        </div>
+                        <div class="contact_layout">
+                            <article class="contact_card card_surface">
+                                <span class="mini_label">Current profile</span>
+                                <ul class="contact_points">
+                                    <li>Full Stack Developer Intern at Cloud Analogy since February 2026</li>
+                                    <li>Previously Full Stack Developer Intern at AventIQ in December 2025 to January 2026</li>
+                                    <li>B.Tech in Computer Science, GL Bajaj Institute of Technology and Management</li>
+                                    <li>CGPA 7.77 and active hackathon and DSA track record</li>
+                                </ul>
+                                <div class="contact_links">
+                                    <a href="mailto:sriaryans99@gmail.com">sriaryans99@gmail.com</a>
+                                    <a href="tel:+919616505987">+91 9616505987</a>
+                                    <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noreferrer">GitHub</a>
+                                    <a href="https://linkedin.com/in/aryan-srivastava-4a1916259" target="_blank" rel="noreferrer">LinkedIn</a>
+                                </div>
+                            </article>
+                            <form class="form card_surface" action="#" autocomplete="on">
+                                <label>
+                                    <span>Name</span>
+                                    <input type="text" name="name" placeholder="Your name" required>
+                                </label>
+                                <label>
+                                    <span>Email</span>
+                                    <input type="email" name="email" placeholder="you@example.com" required>
+                                </label>
+                                <label>
+                                    <span>Project brief</span>
+                                    <textarea name="message" placeholder="What are you building, and what needs to change?" minlength="20" required></textarea>
+                                </label>
+                                <div class="form_actions">
+                                    <button type="reset" class="ghost_button">Reset</button>
+                                    <button type="submit" class="primary_action cta_button">Send inquiry <span class="button_arrow">→</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
                 </div>
             </div>
-        </div>
-        <div class="arrow right"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" id="btn">
-                <path
-                    d="M1.08 5.03a19.07 19.07 0 007.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 01-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47"
-                    fill="#000" fill-rule="evenodd"></path>
-            </svg>
-        </div>
-        <div class="no_hover">
+
+            <button class="arrow right" type="button" aria-label="Next card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" class="arrow_icon">
+                    <path d="M1.08 5.03a19.07 19.07 0 0 0 7.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 0 1-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47" fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+            </button>
+        </main>
+    </div>
+
+    <div class="resume_modal" id="resume-modal" aria-hidden="true">
+        <div class="resume_backdrop" data-close="resume"></div>
+        <div class="resume_panel" role="dialog" aria-modal="true" aria-label="Resume preview">
+            <button type="button" class="resume_close cta_button" data-close="resume">Close <span class="button_arrow">→</span></button>
+            <div class="resume_frame_wrap">
+                <iframe
+                    class="resume_frame"
+                    src="../../resume/Full%20stack%20Resume%20new.pdf"
+                    title="Aryan Srivastava Resume"
+                ></iframe>
+            </div>
         </div>
     </div>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="../js/script.js"></script>
 </body>
-<script src="../js/script.js"></script>
-
-<!-- Device Detection and Mobile Redirect -->
-<script src="../js/device-redirect.js"></script>
-
 </html>
