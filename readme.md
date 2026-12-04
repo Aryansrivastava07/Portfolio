@@ -1,6 +1,6 @@
 # Aryan Srivastava — Portfolio
 
-Live site: <https://aryansrivastava07.github.io/Portfolio/>
+Live site: [https://aryansrivastava.pages.dev/]
 
 ## Portfolio versions
 
