@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Srivastava | Portfolio</title>
+    <meta name="description" content="Interactive portfolio of Aryan Srivastava - full stack developer building responsive products, AI tools, and polished user experiences.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <cursor class="cursor"></cursor>
+    <div class="cursor_folower"></div>
+    <div class="site_shell">
+        <nav class="topbar">
+            <a class="brand" href="#" aria-label="Aryan Srivastava portfolio">Aryan Srivastava</a>
+            <div class="topbar_actions">
+                <p class="helper_text">Use left and right arrow keys</p>
+                <label for="hamburger-toggle" class="hamburger" aria-label="Open navigation menu">
+                    <input type="checkbox" name="hamburger" class="check" id="hamburger-toggle">
+                    <div class="line-1"></div>
+                    <div class="line-2"></div>
+                    <div class="line-3"></div>
+                </label>
+            </div>
+            <div class="navbar" aria-label="Section navigation">
+                <p data-index="0">About</p>
+                <p data-index="1">Skills</p>
+                <p data-index="2">Projects</p>
+                <p data-index="3">Contact</p>
+                <p data-action="resume">Resume</p>
+                <a href="mailto:aryansrivastava07@gmail.com" class="nav_cta">Let's build</a>
+            </div>
+        </nav>
+
+        <main class="container">
+            <button class="arrow left" type="button" aria-label="Previous card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" class="arrow_icon">
+                    <path d="M1.08 5.03a19.07 19.07 0 0 0 7.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 0 1-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47" fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+            </button>
+
+            <div class="content_container">
+                <div class="content">
+                    <section class="page home_page" data-value="active" data-theme="home">
+                        <div class="page_header">
+                            <div class="hero_copy">
+                                <p class="intro_kicker">Hi, I am</p>
+                                <h1>Aryan Srivastava</h1>
+                                <div class="status">
+                                    <span>I build</span>
+                                    <span class="status_text">
+                                        <span class="status_tt">full stack products</span>
+                                        <span class="status_tt">AI-powered workflows</span>
+                                        <span class="status_tt">responsive web interfaces</span>
+                                    </span>
+                                </div>
+                                <p class="lede">
+                                    Full stack developer with internship experience at AventIQ and Cloud Analogy, focused on React, Node.js, system reliability, and AI-backed product workflows.
+                                </p>
+                            </div>
+                            <div class="hero_actions">
+                                <a href="mailto:aryansrivastava07@gmail.com" class="primary_action cta_button">Start a conversation <span class="button_arrow">→</span></a>
+                                <button type="button" class="secondary_action cta_button" data-jump="2">View projects <span class="button_arrow">→</span></button>
+                            </div>
+                            <div class="stat_strip">
+                                <article>
+                                    <strong>2 internships</strong>
+                                    <span>AventIQ and Cloud Analogy</span>
+                                </article>
+                                <article>
+                                    <strong>300+</strong>
+                                    <span>LeetCode problems solved, peak rating 1703</span>
+                                </article>
+                                <article>
+                                    <strong>Hackathons</strong>
+                                    <span>Adobe runner-up, SAP top 10, GDSC top 20</span>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="hero_visual card_surface">
+                            <div class="visual_copy">
+                                <span class="mini_label">Full stack developer</span>
+                                <h2>Building clean full stack products.</h2>
+                                <p>Frontend, backend, and AI-focused web systems.</p>
+                            </div>
+                            <div id="hero-model" class="model_stage" aria-label="Animated 3D model"></div>
+                            <div class="visual_glow"></div>
+                        </div>
+                    </section>
+
+                    <section class="page skill_page" data-value="after_active" data-theme="skills">
+                        <div class="section_intro">
+                            <span class="eyebrow">Capabilities</span>
+                            <h2>Stack and strengths aligned with your resume, not placeholder content.</h2>
+                            <p>Frontend, backend, AI tooling, and production workflow experience are now mapped to the technologies and outcomes you actually use.</p>
+                        </div>
+                        <div class="skills_grid">
+                            <article class="info_card feature_card accent_teal">
+                                <span class="pill">Frontend</span>
+                                <h3>Responsive product interfaces</h3>
+                                <p>UI work built around React, Tailwind CSS, JavaScript, TypeScript, and clean responsive behavior.</p>
+                                <ul>
+                                    <li>React.js, Tailwind CSS, HTML, CSS</li>
+                                    <li>JavaScript and TypeScript-driven UI flows</li>
+                                    <li>Responsive design and interaction-heavy frontend</li>
+                                </ul>
+                            </article>
+                            <article class="info_card feature_card accent_gold">
+                                <span class="pill">Backend</span>
+                                <h3>Application and API engineering</h3>
+                                <p>Backend work across REST APIs, JWT auth, data modeling, and deployment-oriented system troubleshooting.</p>
+                                <ul>
+                                    <li>Node.js, Express.js, REST APIs</li>
+                                    <li>MongoDB, MySQL, PostgreSQL</li>
+                                    <li>JWT auth, Docker, Redis, WSL workflows</li>
+                                </ul>
+                            </article>
+                            <article class="info_card feature_card accent_purple">
+                                <span class="pill">AI Workflow</span>
+                                <h3>LLM, RAG, and semantic search systems</h3>
+                                <p>Projects focused on real AI utility: NL-to-SQL, complaint routing, relevance improvement, and semantic retrieval.</p>
+                                <ul>
+                                    <li>LLMs, RAG, CAG, semantic search</li>
+                                    <li>Python, FAISS, SentenceTransformers, GROQ API</li>
+                                    <li>Measured gains in accuracy, relevance, and latency</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="stack_panel card_surface">
+                            <div>
+                                <span class="mini_label">Core stack</span>
+                                <h3>Tools you use repeatedly</h3>
+                            </div>
+                            <div class="chip_cloud">
+                                <span>JavaScript</span>
+                                <span>TypeScript</span>
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>Express</span>
+                                <span>MongoDB</span>
+                                <span>MySQL</span>
+                                <span>PostgreSQL</span>
+                                <span>Python</span>
+                                <span>JWT Authentication</span>
+                                <span>Docker</span>
+                                <span>Git & GitHub</span>
+                                <span>MongoDB Atlas</span>
+                                <span>WebSockets</span>
+                                <span>RAG</span>
+                                <span>Semantic Search</span>
+                                <span>Tailwind CSS</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page project_page" data-value="inactive" data-theme="projects">
+                        <div class="section_intro">
+                            <span class="eyebrow">Selected work</span>
+                            <h2>Projects now reflect the outcomes and metrics from your resume.</h2>
+                            <p>Each card is rewritten around stack, measurable impact, and the kind of system work you have actually shipped.</p>
+                        </div>
+                        <div class="projects_grid">
+                            <article class="project_card info_card">
+                                <img src="../assets/quizzify.png" alt="Quizzify project preview">
+                                <div>
+                                    <span class="pill">Quiz Platform</span>
+                                    <h3>Quizz Craft</h3>
+                                    <p>LLM-powered quiz generation from PDFs and videos with 90%+ question relevance, plus real-time scoring and leaderboard support for 1000+ users.</p>
+                                </div>
+                                <div class="project_meta"><span>React</span><span>Node.js</span><span>MongoDB</span><span>LLM</span></div>
+                                <a href="https://github.com/Aryansrivastava07/Quizz-Craft" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/nl_sql.png" alt="NL to SQL project preview">
+                                <div>
+                                    <span class="pill">AI Tool</span>
+                                    <h3>NL to SQL Generator</h3>
+                                    <p>AI-powered NL-to-SQL tool with 95%+ syntactic accuracy, using FAISS and embeddings to improve prompt relevance by 70% and reduce query time by 60%.</p>
+                                </div>
+                                <div class="project_meta"><span>Python</span><span>FAISS</span><span>SentenceTransformers</span><span>GROQ API</span></div>
+                                <a href="https://github.com/Aryansrivastava07/NL_to_SQL" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/ngrs.png" alt="NGRS project preview">
+                                <div>
+                                    <span class="pill">Complaint AI</span>
+                                    <h3>NGRS</h3>
+                                    <p>AI-powered complaint registration and routing system that reduced manual triaging by 70% and classified 1000+ simulated complaints with 90% accuracy.</p>
+                                </div>
+                                <div class="project_meta"><span>OpenAI</span><span>Node.js</span><span>MongoDB</span><span>JavaScript</span></div>
+                                <a href="https://github.com/Aryansrivastava07/NGRS" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                            <article class="project_card info_card">
+                                <img src="../assets/title.webp" alt="Chat_APP project preview">
+                                <div>
+                                    <span class="pill">Realtime Messaging</span>
+                                    <h3>Chat_APP</h3>
+                                    <p>Realtime chat system with Firebase-backed persistence, secure session handling, and optimized WebSocket events that reduced latency by 40%.</p>
+                                </div>
+                                <div class="project_meta"><span>React</span><span>Express</span><span>Socket.IO</span><span>Firebase</span></div>
+                                <a href="https://github.com/Aryansrivastava07/chat-app" target="_blank" rel="noreferrer" class="cta_button">Open project <span class="button_arrow">→</span></a>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="page contact_page" data-value="before_active" data-theme="contact">
+                        <div class="section_intro">
+                            <span class="eyebrow">Contact</span>
+                            <h2>Open to frontend, full stack, and AI product work.</h2>
+                            <p>Current profile: B.Tech CSE at GL Bajaj, full stack internships, hackathon-heavy background, and practical product execution.</p>
+                        </div>
+                        <div class="contact_layout">
+                            <article class="contact_card card_surface">
+                                <span class="mini_label">Current profile</span>
+                                <ul class="contact_points">
+                                    <li>Full Stack Developer Intern at Cloud Analogy since February 2026</li>
+                                    <li>Previously Full Stack Developer Intern at AventIQ in December 2025 to January 2026</li>
+                                    <li>B.Tech in Computer Science, GL Bajaj Institute of Technology and Management</li>
+                                    <li>CGPA 7.77 and active hackathon and DSA track record</li>
+                                </ul>
+                                <div class="contact_links">
+                                    <a href="mailto:sriaryans99@gmail.com">sriaryans99@gmail.com</a>
+                                    <a href="tel:+919616505987">+91 9616505987</a>
+                                    <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noreferrer">GitHub</a>
+                                    <a href="https://linkedin.com/in/aryan-srivastava-4a1916259" target="_blank" rel="noreferrer">LinkedIn</a>
+                                </div>
+                            </article>
+                            <form class="form card_surface" action="#" autocomplete="on">
+                                <label>
+                                    <span>Name</span>
+                                    <input type="text" name="name" placeholder="Your name" required>
+                                </label>
+                                <label>
+                                    <span>Email</span>
+                                    <input type="email" name="email" placeholder="you@example.com" required>
+                                </label>
+                                <label>
+                                    <span>Project brief</span>
+                                    <textarea name="message" placeholder="What are you building, and what needs to change?" minlength="20" required></textarea>
+                                </label>
+                                <div class="form_actions">
+                                    <button type="reset" class="ghost_button">Reset</button>
+                                    <button type="submit" class="primary_action cta_button">Send inquiry <span class="button_arrow">→</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <button class="arrow right" type="button" aria-label="Next card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 11" class="arrow_icon">
+                    <path d="M1.08 5.03a19.07 19.07 0 0 0 7.07-2.8c.92-.6 1.82-1.23 2.6-2.01.68-.68 1.74.38 1.06 1.06a21.53 21.53 0 0 1-4.98 3.4c7.04.45 14.09.69 21.15.55 6.74-.13 13.48-.5 20.22-.66 5.36-.12 10.72-.13 16.08-.07.96.01.96 1.51 0 1.5-8.5-.1-17 .05-25.5.38-6.62.25-13.23.48-19.86.35-3.47-.07-6.93-.23-10.4-.43 1.7.65 3.28 1.6 4.4 3.07.25.33.05.84-.27 1.03-.38.23-.78.05-1.02-.27-1.46-1.9-4.05-2.72-6.3-3.18-1.32-.27-2.7-.45-4.05-.45-.82 0-1.06-1.33-.2-1.47" fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+            </button>
+        </main>
+    </div>
+
+    <div class="resume_modal" id="resume-modal" aria-hidden="true">
+        <div class="resume_backdrop" data-close="resume"></div>
+        <div class="resume_panel" role="dialog" aria-modal="true" aria-label="Resume preview">
+            <button type="button" class="resume_close cta_button" data-close="resume">Close <span class="button_arrow">→</span></button>
+            <div class="resume_frame_wrap">
+                <iframe
+                    class="resume_frame"
+                    src="../resume/Full%20stack%20Resume%20new.pdf"
+                    title="Aryan Srivastava Resume"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

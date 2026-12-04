@@ -1,59 +1,22 @@
-# Portfolio Website
+# Aryan Srivastava — Portfolio
 
-Welcome to my portfolio website! This website showcases my projects, skills, and experiences. It is built using HTML, CSS, and JavaScript, with a creative carousel effect to enhance the visual appeal.
+Live site: <https://aryansrivastava07.github.io/Portfolio/>
 
-## Features
+## Portfolio versions
 
-- **Creative Carousel:**
-  - A visually stunning carousel effect to showcase my portfolio projects and highlight key skills.
+- **V1:** [`/v1/`](https://aryansrivastava07.github.io/Portfolio/v1/) — archived experimental portfolio from `html/exp.html`.
+- **V2:** [`/v2/`](https://aryansrivastava07.github.io/Portfolio/v2/) — previous portfolio from `html/index.html`.
+- **V3:** the current portfolio at the repository root and in [`/v3/`](https://aryansrivastava07.github.io/Portfolio/v3/).
 
-- **Responsive Design:**
-  - The website is designed to be responsive, ensuring a seamless experience across various devices and screen sizes.
+The original files and shared assets remain under `html/`, `css/`, `js/`, `assets/`, and `resume/`.
+Archived versions are marked `noindex, follow` so search engines prioritize V3 while visitors can still open them.
 
-- **Interactive Elements:**
-  - Incorporates interactive elements to engage visitors and provide an enjoyable browsing experience.
+## SEO
 
-- **Project Showcase:**
-  - Dedicated sections to display my featured projects with project details, including technologies used and project descriptions.
+The V3 landing page includes a descriptive title and summary, a canonical URL, Open Graph and Twitter metadata, and Schema.org `Person` structured data. `robots.txt` allows crawling and points to the sitemap; `sitemap.xml` lists the canonical landing page.
 
-## Technologies Used
+After deployment, verify the site in Google Search Console and submit the sitemap. Search metadata helps search engines understand the site but does not guarantee rankings or indexing.
 
-- HTML
-- CSS
-- JavaScript
+## Local preview
 
-## Getting Started
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
-   ```
-
-2. Open `index.html` in your preferred web browser.
-
-## Customization
-
-Feel free to customize the content, colors, and project details to make this portfolio uniquely yours. Update the `index.html` file to include your own projects, and modify the styles in the `styles.css` file.
-
-## Demo
-
-www.aryansrivastava07.github.io/portfolio/html
-
-<!-- ## Screenshots
-
-![Screenshot 1](screenshots/screenshot1.png)
-![Screenshot 2](screenshots/screenshot2.png) -->
-
-## Contributing
-
-I welcome contributions to improve the functionality and design of this portfolio. Please follow the [Contribution Guidelines](CONTRIBUTING.md) for more details.
-
-## License
-
-This project is licensed under the [Your License] - see the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-- Aryan Srivastava
-- Email: [your.email@example.com]
+Open `index.html` in a browser to preview V3. V1 and V2 use the repository's shared CSS, JavaScript, and image assets.
