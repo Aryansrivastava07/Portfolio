@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -35,7 +35,7 @@
     ],
     "sameAs": [
       "https://github.com/Aryansrivastava07",
-      "https://linkedin.com/in/aryan-srivastava-4a9l6259"
+      "https://www.linkedin.com/in/aryan-srivastava-4a1916259/"
     ]
   }
   </script>
@@ -130,24 +130,14 @@
       --grid-line: rgba(242, 240, 234, 0.05);
     }
 
-    /* Smooth 350ms theme color transitions */
-    body,
-    header,
-    main,
-    section,
-    article,
-    footer,
-    button,
-    a,
-    div,
-    svg rect,
-    svg text,
-    svg line,
-    svg path,
-    svg polygon {
-      transition-property: background-color, border-color, color, fill, stroke;
-      transition-duration: 350ms;
-      transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* Smooth 350ms theme color transitions only while switching theme */
+    body.theme-switching,
+    body.theme-switching *,
+    body.theme-switching *::before,
+    body.theme-switching *::after {
+      transition-property: background-color, border-color, color, fill, stroke !important;
+      transition-duration: 350ms !important;
+      transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
     }
 
     body {
@@ -160,6 +150,7 @@
 
     body.menu-open {
       overflow: hidden;
+      padding-right: var(--scrollbar-comp, 0px);
     }
 
     ::selection {
@@ -182,8 +173,8 @@
     }
 
     /* z-index must be explicit: backdrop-filter makes the header its own
-       stacking context, so without it the menu overlay (z 55) covered the
-       hamburger and there was no way to close the menu by click. */
+       stacking context, so the header (z 60) stays above the menu overlay (z 55)
+       and the morphing hamburger/X button remains the single close control. */
     .site-header {
       position: sticky;
       top: 0;
@@ -191,6 +182,43 @@
       background-color: var(--nav-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      transition: background-color 350ms ease, border-color 350ms ease;
+    }
+    body.menu-open .site-header {
+      background-color: var(--menu-bg);
+      border-bottom-color: var(--border);
+    }
+
+    .header-nav {
+      transition: opacity 220ms ease;
+    }
+    body.menu-open .header-nav {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .header-nav-link {
+      position: relative;
+      color: var(--text-muted);
+      transition: color 180ms ease;
+    }
+    .header-nav-link:hover,
+    .header-nav-link.is-active {
+      color: var(--text);
+    }
+    .header-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .header-nav-link.is-active::after {
+      transform: scaleX(1);
     }
 
     /* =========================================================
@@ -210,7 +238,7 @@
       gap: 4.5px;
       cursor: pointer;
       z-index: 65;
-      transition: border-color 200ms ease, background-color 350ms ease, transform 200ms ease;
+      transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
     }
     .hamburger-btn:hover {
       border-color: var(--accent);
@@ -222,7 +250,7 @@
       background-color: var(--text);
       border-radius: 2px;
       transform-origin: center;
-      transition: transform 380ms cubic-bezier(0.77, 0, 0.175, 1), opacity 220ms ease, background-color 350ms ease;
+      transition: transform 380ms cubic-bezier(0.77, 0, 0.175, 1), opacity 220ms ease, background-color 200ms ease;
     }
     .hamburger-btn.is-open .hamburger-bar:nth-child(1) {
       transform: translateY(6px) rotate(45deg);
@@ -245,8 +273,8 @@
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 64px 64px;
-      clip-path: circle(0% at calc(100% - 2.5rem) 2rem);
-      -webkit-clip-path: circle(0% at calc(100% - 2.5rem) 2rem);
+      clip-path: circle(0% at calc(100% - 2.5rem - var(--scrollbar-comp, 0px)) 2rem);
+      -webkit-clip-path: circle(0% at calc(100% - 2.5rem - var(--scrollbar-comp, 0px)) 2rem);
       pointer-events: none;
       visibility: hidden;
       transition:
@@ -257,8 +285,9 @@
       overflow-y: auto;
     }
     .menu-overlay.is-open {
-      clip-path: circle(155% at calc(100% - 2.5rem) 2rem);
-      -webkit-clip-path: circle(155% at calc(100% - 2.5rem) 2rem);
+      clip-path: circle(155% at calc(100% - 2.5rem - var(--scrollbar-comp, 0px)) 2rem);
+      -webkit-clip-path: circle(155% at calc(100% - 2.5rem - var(--scrollbar-comp, 0px)) 2rem);
+      padding-right: var(--scrollbar-comp, 0px);
       pointer-events: auto;
       visibility: visible;
     }
@@ -311,7 +340,7 @@
       transform: translateX(0);
     }
 
-    /* Right column dossier panel fade-in inside menu */
+    /* Right column info panel fade-in inside menu */
     .menu-dossier-panel {
       opacity: 0;
       transform: translateY(18px);
@@ -322,44 +351,30 @@
       transform: translateY(0);
     }
 
-    /* Explicit close control inside the overlay */
-    .menu-close {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 360ms ease 220ms, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 220ms, color 200ms ease, border-color 200ms ease;
-    }
-    .menu-overlay.is-open .menu-close {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .menu-close-x {
+    /* Subtle hero architectural drafting grid */
+    .hero-grid-bg {
       position: relative;
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      border: 1px solid var(--border-strong);
-      display: inline-block;
-      transition: border-color 200ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .menu-close-x::before,
-    .menu-close-x::after {
+    .hero-grid-bg::before {
       content: '';
       position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 12px;
-      height: 1.5px;
-      background-color: currentColor;
+      inset: 0 -1.25rem;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 30%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
     }
-    .menu-close-x::before { transform: translate(-50%, -50%) rotate(45deg); }
-    .menu-close-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
-    .menu-close:hover { color: var(--accent); }
-    .menu-close:hover .menu-close-x {
-      border-color: var(--accent);
-      transform: rotate(90deg);
+    .hero-grid-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     /* =========================================================
@@ -462,13 +477,10 @@
     .arch-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 280ms cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .arch-panel.is-open {
       grid-template-rows: 1fr;
-    }
-    .arch-panel {
-      transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .arch-panel-inner {
       overflow: hidden;
@@ -495,16 +507,25 @@
       transition-delay: 120ms;
     }
 
-    /* Toggle button: rotating plus */
+    /* Toggle button: tactile pill with rotating plus */
     .arch-toggle {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background-color: var(--surface);
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+    .arch-toggle:hover,
+    .arch-toggle[aria-expanded="true"] {
+      border-color: var(--accent);
     }
     .arch-toggle-icon {
       position: relative;
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       border: 1px solid currentColor;
       border-radius: 9999px;
       display: inline-block;
@@ -516,7 +537,7 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 9px;
+      width: 8px;
       height: 1.4px;
       background-color: currentColor;
       transform: translate(-50%, -50%);
@@ -841,6 +862,60 @@
       transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 350ms ease;
     }
 
+    /* Technical stack chips */
+    .stack-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem 0.725rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 2px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .stack-tag:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* Minimal Side Gutter Line Illustrations (wide viewports only) */
+    .side-illustrations {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      transition: opacity 280ms ease;
+    }
+    @media (min-width: 1260px) {
+      .side-illustrations {
+        display: block;
+      }
+    }
+    body.menu-open .side-illustrations {
+      opacity: 0;
+    }
+    .side-illus {
+      position: absolute;
+      width: 72px;
+      height: auto;
+      opacity: 0.65;
+      color: var(--border-strong);
+    }
+    .side-illus-left {
+      left: max(12px, calc(50% - 520px - 104px));
+    }
+    .side-illus-right {
+      right: max(12px, calc(50% - 520px - 104px));
+    }
+    .side-illus-accent {
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
     /* Fine-pointer cursor follower */
     .cursor-follower {
       position: fixed;
@@ -876,8 +951,80 @@
   <!-- Fine-Pointer Cursor Follower -->
   <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
 
+  <!-- Minimal Side Margin Line Illustrations -->
+  <div class="side-illustrations" aria-hidden="true">
+    <!-- Top Left: Minimal Connected Nodes & Drafting Axis -->
+    <svg class="side-illus side-illus-left top-[20vh]" viewBox="0 0 72 116" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Corner registration tick -->
+      <path d="M8 10h8M12 6v8" opacity="0.7" />
+      <!-- Vertical hairline guide -->
+      <line x1="22" y1="24" x2="22" y2="96" stroke-dasharray="2 4" opacity="0.55" />
+      <!-- Node 1 -->
+      <circle cx="22" cy="24" r="4" />
+      <!-- Orthogonal connector to Node 2 -->
+      <path d="M26 24h22v28" />
+      <rect x="42" y="52" width="12" height="12" rx="1.5" />
+      <!-- Curved connector to Node 3 -->
+      <path d="M48 64v12c0 8-6 12-14 12H26" />
+      <circle cx="22" cy="88" r="4" />
+      <!-- Tiny vermilion focal dot -->
+      <circle cx="48" cy="58" r="2" fill="currentColor" stroke="none" class="side-illus-accent" />
+      <!-- Subtle scale ticks -->
+      <line x1="12" y1="58" x2="17" y2="58" opacity="0.5" />
+      <line x1="14" y1="74" x2="17" y2="74" opacity="0.5" />
+    </svg>
+
+    <!-- Bottom Left: Minimal Layered Stack Wireframe -->
+    <svg class="side-illus side-illus-left bottom-[16vh]" viewBox="0 0 72 96" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top wireframe plane -->
+      <path d="M36 14l24 11-24 11-24-11 24-11z" />
+      <!-- Middle wireframe plane -->
+      <path d="M12 42l24 11 24-11" opacity="0.85" />
+      <!-- Bottom wireframe plane -->
+      <path d="M12 59l24 11 24-11" opacity="0.65" />
+      <!-- Vertical spine -->
+      <line x1="36" y1="53" x2="36" y2="80" stroke-dasharray="2 3" opacity="0.55" />
+      <circle cx="36" cy="25" r="2" fill="currentColor" stroke="none" class="side-illus-accent" />
+      <!-- Bottom registration mark -->
+      <path d="M28 84h16" opacity="0.5" />
+    </svg>
+
+    <!-- Top Right: Minimal Code Braces & Vector Axis -->
+    <svg class="side-illus side-illus-right top-[22vh]" viewBox="0 0 72 116" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Minimal curly braces { } -->
+      <path d="M22 18c-4 0-5 2-5 6v6c0 3-2 4-4 4 2 0 4 1 4 4v6c0 4 1 6 5 6" />
+      <path d="M50 18c4 0 5 2 5 6v6c0 3 2 4 4 4-2 0-4 1-4 4v6c0 4-1 6-5 6" />
+      <!-- Minimal abstract lines inside braces -->
+      <line x1="28" y1="28" x2="44" y2="28" opacity="0.7" />
+      <line x1="28" y1="34" x2="38" y2="34" opacity="0.5" />
+      <line x1="28" y1="40" x2="42" y2="40" opacity="0.7" />
+      <!-- Angled vector axis below -->
+      <line x1="16" y1="92" x2="54" y2="68" stroke-dasharray="3 3" opacity="0.65" />
+      <circle cx="16" cy="92" r="3.5" />
+      <circle cx="54" cy="68" r="3.5" />
+      <circle cx="54" cy="68" r="1.8" fill="currentColor" stroke="none" class="side-illus-accent" />
+      <!-- Registration tick -->
+      <path d="M56 100v6h-6" opacity="0.6" />
+    </svg>
+
+    <!-- Bottom Right: Minimal Precision Orbit & Signal Wave -->
+    <svg class="side-illus side-illus-right bottom-[14vh]" viewBox="0 0 72 96" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Concentric arc & dashed ring -->
+      <circle cx="36" cy="40" r="22" stroke-dasharray="2 4" opacity="0.65" />
+      <path d="M21 25a21 21 0 0 1 30 0" />
+      <!-- Crosshair axis -->
+      <line x1="10" y1="40" x2="62" y2="40" opacity="0.4" />
+      <line x1="36" y1="12" x2="36" y2="68" opacity="0.4" />
+      <!-- Center focal point -->
+      <circle cx="36" cy="40" r="3.5" />
+      <circle cx="51" cy="25" r="2" fill="currentColor" stroke="none" class="side-illus-accent" />
+      <!-- Subtle signal wave below -->
+      <path d="M14 82c6 0 6-7 12-7s6 7 12 7 6-7 12-7 6 7 10 7" opacity="0.75" />
+    </svg>
+  </div>
+
   <!-- Sticky Translucent Top Navigation -->
-  <header class="site-header sticky top-0 z-60 border-b border-hairline">
+  <header class="site-header sticky top-0 z-[60] border-b border-hairline">
     <div class="max-w-[1040px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Left: Brand + Live Section Indicator -->
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -885,17 +1032,26 @@
           <span class="w-2 h-2 rounded-full bg-vermilion inline-block" aria-hidden="true"></span>
           <span class="font-medium">Aryan Srivastava</span>
         </a>
-        <span class="hidden sm:inline-block text-hairlineStrong font-mono text-xs" aria-hidden="true">/</span>
-        <span id="live-section-label" class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.1em] text-muted truncate">
-          01 / OVERVIEW
+        <span class="hidden sm:inline-block lg:hidden text-hairlineStrong font-mono text-xs" aria-hidden="true">/</span>
+        <span id="live-section-label" class="hidden sm:inline-block lg:hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted truncate">
+          Overview
         </span>
       </div>
 
-      <!-- Right: Theme Toggle + 3-Bar Hamburger Button -->
+      <!-- Center: Quick Desktop Section Nav -->
+      <nav class="header-nav hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.1em]" aria-label="Primary navigation">
+        <a href="#experience" class="header-nav-link" data-nav-section="experience">Experience</a>
+        <a href="#work" class="header-nav-link" data-nav-section="work">Projects</a>
+        <a href="#recognition" class="header-nav-link" data-nav-section="recognition">Awards</a>
+        <a href="#stack" class="header-nav-link" data-nav-section="stack">Skills</a>
+        <a href="#contact" class="header-nav-link" data-nav-section="contact">Contact</a>
+      </nav>
+
+      <!-- Right: Theme Toggle + 3-Bar Hamburger / Single Close Button -->
       <div class="flex items-center gap-3 shrink-0">
         <!-- Theme Toggle Button -->
         <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode"
-                class="inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-hairlineStrong bg-surface hover:border-vermilion text-ink font-mono text-[11px] uppercase tracking-[0.1em] cursor-pointer">
+                class="inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-hairlineStrong bg-surface hover:border-vermilion text-ink font-mono text-[11px] uppercase tracking-[0.1em] cursor-pointer transition-colors">
           <!-- Sun Icon (shown in Dark Mode) -->
           <svg id="icon-sun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -908,7 +1064,7 @@
           <span id="theme-toggle-label">DARK</span>
         </button>
 
-        <!-- 3-Bar Circular Hamburger Trigger -->
+        <!-- 3-Bar Circular Hamburger Trigger (morphs into the single Close X button) -->
         <button id="hamburger-btn" type="button" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="fullscreen-menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -920,21 +1076,12 @@
 
   <!-- Full-Screen Radial Clip-Path Menu Overlay -->
   <div id="fullscreen-menu" class="menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site Navigation">
-    <div class="max-w-[1040px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between pt-24 pb-10">
-      <!-- Overlay Top Bar with explicit Close control -->
-      <div class="flex items-center justify-between gap-4 pb-4 border-b border-hairline">
-        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Menu · Dossier No. 01</span>
-        <button type="button" id="menu-close-btn" class="menu-close font-mono text-[11px] uppercase tracking-[0.14em] text-ink cursor-pointer" aria-label="Close navigation menu">
-          <span>Close</span>
-          <span class="menu-close-x" aria-hidden="true"></span>
-        </button>
-      </div>
-
+    <div class="max-w-[1040px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-10">
       <!-- 2-Column Content Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start my-auto py-6">
         <!-- Left Column: Staggered Editorial Navigation Links -->
         <div class="lg:col-span-7">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion mb-6">Index · Navigation</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion mb-6">Menu</p>
           <nav class="menu-nav flex flex-col gap-2 sm:gap-3" aria-label="Full-screen navigation">
             <div class="menu-link-wrap">
               <a href="#top" class="menu-link font-serif text-4xl sm:text-6xl text-ink leading-[1.08]">
@@ -953,21 +1100,21 @@
             <div class="menu-link-wrap">
               <a href="#work" class="menu-link font-serif text-4xl sm:text-6xl text-ink leading-[1.08]">
                 <span class="font-mono text-xs sm:text-sm text-muted tracking-widest">03</span>
-                <span>Work</span>
+                <span>Projects</span>
                 <span class="menu-link-arrow font-mono text-xl sm:text-2xl">→</span>
               </a>
             </div>
             <div class="menu-link-wrap">
               <a href="#recognition" class="menu-link font-serif text-4xl sm:text-6xl text-ink leading-[1.08]">
                 <span class="font-mono text-xs sm:text-sm text-muted tracking-widest">04</span>
-                <span>Recognition</span>
+                <span>Awards</span>
                 <span class="menu-link-arrow font-mono text-xl sm:text-2xl">→</span>
               </a>
             </div>
             <div class="menu-link-wrap">
               <a href="#stack" class="menu-link font-serif text-4xl sm:text-6xl text-ink leading-[1.08]">
                 <span class="font-mono text-xs sm:text-sm text-muted tracking-widest">05</span>
-                <span>Stack</span>
+                <span>Skills</span>
                 <span class="menu-link-arrow font-mono text-xl sm:text-2xl">→</span>
               </a>
             </div>
@@ -981,36 +1128,27 @@
           </nav>
         </div>
 
-        <!-- Right Column: Dossier Quick Panel -->
+        <!-- Right Column: Quick Info Panel -->
         <aside class="lg:col-span-5 menu-dossier-panel lg:border-l lg:border-hairline lg:pl-10 space-y-7">
-          <!-- Status -->
+          <!-- Links -->
           <div class="pb-6 border-b border-hairline">
-            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-2.5">Current Status</p>
-            <div class="flex items-center gap-2.5 text-sm font-mono text-ink">
-              <span class="w-2 h-2 rounded-full bg-vermilion status-dot shrink-0"></span>
-              <span>Full-Stack Intern @ Cloud Analogy</span>
-            </div>
-          </div>
-
-          <!-- Direct Links -->
-          <div class="pb-6 border-b border-hairline">
-            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-3">Direct Links</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-3">Links</p>
             <div class="flex flex-wrap gap-x-6 gap-y-2.5 font-mono text-xs uppercase tracking-[0.08em] text-ink">
-              <a href="https://aryansrivastava07.github.io/Portfolio/v3/resume.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link">
-                Resume PDF <span class="arrow-ne">↗</span>
+              <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link">
+                Resume <span class="arrow-ne">↗</span>
               </a>
               <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noopener noreferrer" class="editorial-link">
                 GitHub <span class="arrow-ne">↗</span>
               </a>
-              <a href="https://linkedin.com/in/aryan-srivastava-4a9l6259" target="_blank" rel="noopener noreferrer" class="editorial-link">
+              <a href="https://www.linkedin.com/in/aryan-srivastava-4a1916259/" target="_blank" rel="noopener noreferrer" class="editorial-link">
                 LinkedIn <span class="arrow-ne">↗</span>
               </a>
             </div>
           </div>
 
           <!-- Contact Details -->
-          <div class="pb-6 border-b border-hairline space-y-3">
-            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Direct Dispatch</p>
+          <div class="space-y-3">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Contact</p>
             <div class="flex flex-wrap items-center gap-2.5">
               <a href="mailto:sriaryans99@gmail.com" class="editorial-link font-mono text-xs sm:text-sm text-ink">
                 sriaryans99@gmail.com
@@ -1024,32 +1162,26 @@
               <a href="tel:+919616505987" class="hover:text-ink transition-colors">+91 9616505987</a>
             </p>
           </div>
-
-          <!-- Live IST Clock -->
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1.5">Local Time · Noida, IN</p>
-            <p id="ist-clock" class="font-mono text-sm text-ink tracking-[0.06em]">--:--:-- IST</p>
-          </div>
         </aside>
       </div>
 
       <!-- Menu Footer Bar -->
       <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-        <span>Dossier No. 01 · Aryan Srivastava</span>
-        <button type="button" data-menu-close class="text-left sm:text-right uppercase hover:text-vermilion transition-colors cursor-pointer">Press ESC or click here to close ×</button>
+        <span>Aryan Srivastava · Noida, India</span>
+        <span class="hidden sm:inline">Press ESC to close</span>
       </div>
     </div>
   </div>
 
   <!-- Main Document Container -->
-  <main id="top" class="max-w-[1040px] mx-auto px-5 sm:px-8">
+  <main id="top" class="relative z-[1] max-w-[1040px] mx-auto px-5 sm:px-8">
 
     <!-- HERO SECTION -->
-    <section id="overview" data-section-label="01 / OVERVIEW" class="pt-10 sm:pt-14 pb-16 sm:pb-20">
+    <section id="overview" data-section-label="Overview" class="hero-grid-bg pt-10 sm:pt-14 pb-16 sm:pb-20">
       <!-- Top Metadata Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted pb-8 sm:pb-12">
-        <span>Dossier No. 01 · Full-Stack &amp; AI Engineering</span>
-        <span>Noida, IN · B.Tech CSE '26</span>
+        <span>Full-Stack &amp; AI Developer</span>
+        <span>Noida, India · B.Tech Computer Science '26</span>
       </div>
 
       <!-- Display Name with Line-Mask Rise -->
@@ -1063,70 +1195,62 @@
       <p class="text-base sm:text-lg md:text-xl text-muted max-w-2xl leading-relaxed font-normal mb-10">
         <span class="line-mask">
           <span class="line-mask-inner line-mask-delay-2">
-            Full-stack and AI engineer building production React/Node web applications and low-latency LLM retrieval systems.
+            I build full-stack web apps with React and Node.js, from payment workflows to AI tools that turn everyday questions into database queries.
           </span>
         </span>
       </p>
 
-      <!-- Live Status Strip -->
-      <div class="border-t border-b border-hairline py-3.5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs tracking-[0.04em]">
-        <div class="flex items-center gap-2.5 text-ink">
-          <span class="w-2 h-2 rounded-full bg-vermilion status-dot shrink-0" aria-hidden="true"></span>
-          <span>CURRENTLY: FULL-STACK DEVELOPER INTERN @ CLOUD ANALOGY</span>
-        </div>
-        <div class="text-muted sm:text-right pl-4 sm:pl-0">
-          PREVIOUSLY: AVENTIQ
-        </div>
-      </div>
-
       <!-- Action Row -->
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mb-12">
-        <button type="button" data-copy-email
-                class="copy-email-btn inline-flex items-center gap-2 px-5 py-2.5 bg-invertBg text-invertText font-mono text-xs uppercase tracking-[0.08em] rounded-sm hover:bg-vermilion hover:text-white transition-colors cursor-pointer">
-          <span class="copy-label">Copy Email</span>
-        </button>
-
-        <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noopener noreferrer"
-           class="editorial-link font-mono text-xs uppercase tracking-[0.08em] text-ink">
-          GitHub <span class="arrow-ne">↗</span>
-        </a>
-
-        <a href="https://linkedin.com/in/aryan-srivastava-4a9l6259" target="_blank" rel="noopener noreferrer"
-           class="editorial-link font-mono text-xs uppercase tracking-[0.08em] text-ink">
-          LinkedIn <span class="arrow-ne">↗</span>
-        </a>
-
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3.5 mb-12">
         <a href="#work"
-           class="editorial-link font-mono text-xs uppercase tracking-[0.08em] text-muted hover:text-ink transition-colors">
-          View Selected Work ↓
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-invertBg text-invertText font-mono text-xs uppercase tracking-[0.08em] rounded-sm hover:bg-vermilion hover:text-white transition-colors">
+          <span>View Projects</span>
+          <span aria-hidden="true">↓</span>
         </a>
+
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-hairlineStrong bg-surface hover:border-vermilion text-ink font-mono text-xs uppercase tracking-[0.08em] rounded-sm transition-colors">
+          <span>View Resume</span>
+          <span class="arrow-ne">↗</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:pl-2">
+          <button type="button" data-copy-email
+                  class="copy-email-btn inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] px-3 py-1.5 border border-hairlineStrong bg-surface hover:border-vermilion text-ink rounded-sm cursor-pointer transition-colors">
+            <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-label">Copy Email</span>
+          </button>
+
+          <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noopener noreferrer"
+             class="editorial-link font-mono text-xs uppercase tracking-[0.08em] text-ink">
+            GitHub <span class="arrow-ne">↗</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/aryan-srivastava-4a1916259/" target="_blank" rel="noopener noreferrer"
+             class="editorial-link font-mono text-xs uppercase tracking-[0.08em] text-ink">
+            LinkedIn <span class="arrow-ne">↗</span>
+          </a>
+        </div>
       </div>
 
       <!-- Scroll-Triggered Count-Up Key Metrics Ledger -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-surface/60">
-        <div class="p-4 sm:p-5">
-          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none">
-            <span class="count-up" data-target="95" data-suffix="%+">0%+</span>
+      <div class="grid grid-cols-2 border-t border-b border-hairline divide-x divide-hairline bg-surface/75 backdrop-blur-[2px]">
+        <div class="p-5 sm:p-6">
+          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none tabular-nums">
+            <span class="sr-only">300+</span>
+            <span class="count-up" aria-hidden="true" data-target="300" data-suffix="+">300+</span>
           </p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">NL-to-SQL Accuracy</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">Coding Problems Solved (LeetCode)</p>
         </div>
-        <div class="p-4 sm:p-5">
-          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none">
-            <span class="count-up" data-target="1000" data-suffix="+">0+</span>
+        <div class="p-5 sm:p-6">
+          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none tabular-nums">
+            <span class="sr-only">1,703</span>
+            <span class="count-up" aria-hidden="true" data-target="1703" data-suffix="">1,703</span>
           </p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">Concurrent Users</p>
-        </div>
-        <div class="p-4 sm:p-5">
-          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none">
-            <span class="count-up" data-target="300" data-suffix="+">0+</span>
-          </p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">LeetCode Solved</p>
-        </div>
-        <div class="p-4 sm:p-5">
-          <p class="font-serif text-3xl sm:text-4xl text-ink leading-none">
-            <span class="count-up" data-target="1703" data-suffix="">0</span>
-          </p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">Peak LC Rating</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mt-2">Peak LeetCode Rating</p>
         </div>
       </div>
     </section>
@@ -1134,9 +1258,9 @@
     <div class="hairline-reveal"></div>
 
     <!-- SECTION 01: EXPERIENCE -->
-    <section id="experience" data-section-label="02 / EXPERIENCE" class="py-16 sm:py-20 scroll-mt-16">
+    <section id="experience" data-section-label="Experience" class="py-16 sm:py-20 scroll-mt-16">
       <div class="mb-10 sm:mb-12" data-aos="fade-up">
-        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">01 / Experience</p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">Experience</p>
         <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Work History</h2>
       </div>
 
@@ -1144,13 +1268,19 @@
         <!-- Entry 1 -->
         <article class="exp-row py-7 sm:py-8 pl-4 sm:pl-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 hover:bg-subtle/50" data-aos="fade-up" data-aos-delay="50">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline">
-            <p class="font-mono text-xs uppercase tracking-[0.06em] text-ink font-medium">FEB 2026 — PRESENT</p>
-            <p class="font-mono text-xs text-muted mt-1">Full-Stack Developer Intern</p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <p class="font-mono text-xs uppercase tracking-[0.06em] text-ink font-medium tabular-nums">FEB 2026 — PRESENT</p>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-vermilion px-2 py-0.5 border border-vermilion/30 bg-surface rounded-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-vermilion status-dot" aria-hidden="true"></span>
+                Present
+              </span>
+            </div>
+            <p class="font-mono text-xs text-muted mt-1.5">Full-Stack Developer Intern</p>
           </div>
           <div class="md:col-span-8">
             <h3 class="text-lg font-semibold text-ink mb-2">Cloud Analogy</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
-              Engineering full-stack product features, REST APIs, and responsive interfaces across React, Node.js, and relational/document data stores. Focused on system reliability and production deployment workflows.
+              Built an automated Stripe retry workflow for failed subscription payments. It schedules retries, records each attempt, and sends customer notifications.
             </p>
           </div>
         </article>
@@ -1158,13 +1288,13 @@
         <!-- Entry 2 -->
         <article class="exp-row py-7 sm:py-8 pl-4 sm:pl-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 hover:bg-subtle/50" data-aos="fade-up" data-aos-delay="120">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline">
-            <p class="font-mono text-xs uppercase tracking-[0.06em] text-ink font-medium">DEC 2025 — JAN 2026</p>
-            <p class="font-mono text-xs text-muted mt-1">Full-Stack Developer Intern</p>
+            <p class="font-mono text-xs uppercase tracking-[0.06em] text-ink font-medium tabular-nums">DEC 2025 — JAN 2026</p>
+            <p class="font-mono text-xs text-muted mt-1.5">Full-Stack Developer Intern</p>
           </div>
           <div class="md:col-span-8">
             <h3 class="text-lg font-semibold text-ink mb-2">AventIQ</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
-              Implemented client-side state architecture using Redux and AsyncThunk, built Node.js REST APIs, and managed containerized local and staging workflows with Docker and Redis.
+              Built app state management with Redux and AsyncThunk, created Node.js APIs, and managed local and staging setups using Docker and Redis.
             </p>
           </div>
         </article>
@@ -1173,40 +1303,43 @@
 
     <div class="hairline-reveal"></div>
 
-    <!-- SECTION 02: SELECTED WORK -->
-    <section id="work" data-section-label="03 / WORK" class="py-16 sm:py-20 scroll-mt-16">
+    <!-- SECTION 02: PROJECTS -->
+    <section id="work" data-section-label="Projects" class="py-16 sm:py-20 scroll-mt-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12" data-aos="fade-up">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">02 / Selected Work</p>
-          <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Shipped Systems</h2>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">Projects</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Selected Projects</h2>
         </div>
 
         <!-- Minimal Text Filter Tabs with Sliding Vermilion Indicator -->
         <div role="tablist" aria-label="Filter projects" class="filter-track flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-[0.08em] border-b border-hairline">
           <button type="button" role="tab" aria-selected="true" data-filter="all"
                   class="filter-tab pb-2.5 text-ink transition-colors cursor-pointer">
-            All (4)
+            All (8)
           </button>
           <button type="button" role="tab" aria-selected="false" data-filter="ai"
                   class="filter-tab pb-2.5 text-muted hover:text-ink transition-colors cursor-pointer">
-            AI &amp; Retrieval (3)
+            AI &amp; Search (7)
           </button>
           <button type="button" role="tab" aria-selected="false" data-filter="fullstack"
                   class="filter-tab pb-2.5 text-muted hover:text-ink transition-colors cursor-pointer">
-            Full-Stack (3)
+            Full-Stack (7)
           </button>
           <span id="filter-indicator" aria-hidden="true"></span>
         </div>
       </div>
 
       <!-- Editorial Stacked Project List -->
-      <div id="projects-list" class="border-t border-hairline divide-y divide-hairline">
+      <div id="projects-list" class="border-t border-hairline">
 
         <!-- Project 01: QuizzCraft -->
-        <article class="project-item py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
             <div>
-              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">01 / AI PLATFORM</p>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">01 · AI Quiz Platform</p>
+                <span class="md:hidden font-mono text-[10px] uppercase tracking-[0.08em] text-vermilion">GDSC Top 20</span>
+              </div>
               <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
                 Next.js 15 · NestJS 11 · MongoDB · Redis · Gemini · WebSockets
               </p>
@@ -1217,11 +1350,11 @@
           <div class="md:col-span-8">
             <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">QuizzCraft</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
-              LLM-powered platform converting PDFs, video, images and web pages into grounded, structured assessments, then running them as scheduled live arenas with anti-cheat telemetry and leaderboards.
+              AI platform that turns PDFs, videos, images, and web pages into quizzes, then runs them as live timed sessions with anti-cheat tracking and leaderboards.
             </p>
 
             <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
-              90%+ Question Relevance · 1,000+ Concurrent Users
+              90%+ Question Relevance
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -1234,9 +1367,9 @@
                 </a>
               </div>
 
-              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion transition-colors cursor-pointer"
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
                       aria-expanded="false" aria-controls="arch-01">
-                <span class="arch-toggle-text">Explore Architecture</span>
+                <span class="arch-toggle-text">How It Works</span>
                 <span class="arch-toggle-icon" aria-hidden="true"></span>
               </button>
             </div>
@@ -1247,11 +1380,59 @@
           </div>
         </article>
 
-        <!-- Project 02: NL-to-SQL Engine -->
-        <article class="project-item py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai" data-aos="fade-up">
+        <!-- Project 02: Refill -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
             <div>
-              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">02 / AI RETRIEVAL</p>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">02 · Job Workspace</p>
+              <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
+                React · TypeScript · Express · Prisma · PostgreSQL · Chrome MV3 · Gemini
+              </p>
+            </div>
+            <p class="font-mono text-[11px] text-muted hidden md:block">WEB APP + CHROME EXTENSION</p>
+          </div>
+
+          <div class="md:col-span-8">
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">Refill</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
+              Job application workspace that turns saved hiring posts and job boards into a daily morning action queue, paired with encrypted Gemini keys, automated crawls, and a Chrome extension to autofill Greenhouse, Lever, and Ashby forms.
+            </p>
+
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
+              1-Click Morning Queue · Encrypted BYOK Keys · ATS Form Autofill
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.06em]">
+                <a href="https://refill-gamma.vercel.app" target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
+                  Live Demo <span class="arrow-ne">↗</span>
+                </a>
+                <a href="https://github.com/Aryansrivastava07/Refill" target="_blank" rel="noopener noreferrer" class="editorial-link text-muted hover:text-ink">
+                  Source Code <span class="arrow-ne">↗</span>
+                </a>
+              </div>
+
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
+                      aria-expanded="false" aria-controls="arch-05">
+                <span class="arch-toggle-text">How It Works</span>
+                <span class="arch-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="arch-05" class="arch-panel md:col-span-12" data-arch="refill">
+            <div class="arch-panel-inner"><div class="arch-mount"></div></div>
+          </div>
+        </article>
+
+        <!-- Project 03: NL-to-SQL Engine -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai" data-aos="fade-up">
+          <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">03 · AI Query Tool</p>
+                <span class="md:hidden font-mono text-[10px] uppercase tracking-[0.08em] text-vermilion">Adobe · 2nd Runner-Up</span>
+              </div>
               <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
                 Python · FAISS · SentenceTransformers · GROQ API · Flask
               </p>
@@ -1262,11 +1443,11 @@
           <div class="md:col-span-8">
             <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">NL-to-SQL Engine</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
-              Retrieval-augmented query compiler: vector search finds the closest solved examples, which steer an LLM to generate executable SQL — or repair broken SQL — with low latency.
+              AI tool that turns plain-English questions into working SQL database queries, using similar past examples to improve accuracy and automatically fix broken queries.
             </p>
 
             <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
-              95%+ Syntactic Accuracy · +70% Prompt Relevance · -60% Query Time
+              +70% Prompt Relevance · 60% Faster Queries
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -1279,9 +1460,9 @@
                 </a>
               </div>
 
-              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion transition-colors cursor-pointer"
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
                       aria-expanded="false" aria-controls="arch-02">
-                <span class="arch-toggle-text">Explore Architecture</span>
+                <span class="arch-toggle-text">How It Works</span>
                 <span class="arch-toggle-icon" aria-hidden="true"></span>
               </button>
             </div>
@@ -1292,11 +1473,138 @@
           </div>
         </article>
 
-        <!-- Project 03: NGRS Complaint Router -->
-        <article class="project-item py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
+        <!-- Project 04: InstaClip -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
             <div>
-              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">03 / AUTOMATION</p>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">04 · Video Search AI</p>
+              <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
+                FastAPI · Python · PostgreSQL · Prisma · Gemini · Playwright · Docker
+              </p>
+            </div>
+          </div>
+
+          <div class="md:col-span-8">
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">InstaClip</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
+              Searchable AI library for saved Instagram Reels. Automatically extracts speech transcripts, on-screen text, summaries, and vector embeddings so you can find any saved video using plain-English questions.
+            </p>
+
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
+              Hybrid Vector + Keyword Search · Speech &amp; On-Screen OCR · Multi-Device Sync
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.06em]">
+                <a href="https://github.com/Aryansrivastava07/insta-clip" target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
+                  Source Code <span class="arrow-ne">↗</span>
+                </a>
+              </div>
+
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
+                      aria-expanded="false" aria-controls="arch-06">
+                <span class="arch-toggle-text">How It Works</span>
+                <span class="arch-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="arch-06" class="arch-panel md:col-span-12" data-arch="instaclip">
+            <div class="arch-panel-inner"><div class="arch-mount"></div></div>
+          </div>
+        </article>
+
+        <!-- Project 05: GlassTab -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
+          <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">05 · Browser Dashboard</p>
+              <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
+                React 18 · Tailwind CSS · Chrome MV3 · Cloudflare Workers · Firebase · Gemini
+              </p>
+            </div>
+            <p class="font-mono text-[11px] text-muted hidden md:block">CHROME EXTENSION + GUEST WEB APP</p>
+          </div>
+
+          <div class="md:col-span-8">
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">GlassTab</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
+              Chrome New Tab replacement and productivity cockpit with instant-load wallpapers, draggable widgets, shortcut folders, offline-first persistence, cloud sync via Firebase, and a Cloudflare-proxied Gemini assistant.
+            </p>
+
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
+              Chrome MV3 Extension · Offline-First + Cloud Sync · AI Assistant &amp; Widgets
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.06em]">
+                <a href="https://glasstab-try.glasstab.workers.dev/" target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
+                  Live Demo <span class="arrow-ne">↗</span>
+                </a>
+                <a href="https://github.com/Aryansrivastava07/GlassTab" target="_blank" rel="noopener noreferrer" class="editorial-link text-muted hover:text-ink">
+                  Source Code <span class="arrow-ne">↗</span>
+                </a>
+              </div>
+
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
+                      aria-expanded="false" aria-controls="arch-07">
+                <span class="arch-toggle-text">How It Works</span>
+                <span class="arch-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="arch-07" class="arch-panel md:col-span-12" data-arch="glasstab">
+            <div class="arch-panel-inner"><div class="arch-mount"></div></div>
+          </div>
+        </article>
+
+        <!-- Project 06: X-pens -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
+          <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">06 · Expense Tracker</p>
+              <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
+                React · TypeScript · Express · Prisma · SQLite · Recharts · Gemini
+              </p>
+            </div>
+          </div>
+
+          <div class="md:col-span-8">
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">X-pens</h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
+              Smart daily expense tracker supporting plain-text chat logging, automatic bank SMS parsing via an Android webhook, multi-currency bill splits, custom database tags, and spending charts.
+            </p>
+
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
+              Gemini + Offline NLP · Bank SMS Webhook · Custom Tags &amp; Analytics
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.06em]">
+                <a href="https://github.com/Aryansrivastava07/X-pens" target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
+                  Source Code <span class="arrow-ne">↗</span>
+                </a>
+              </div>
+
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
+                      aria-expanded="false" aria-controls="arch-08">
+                <span class="arch-toggle-text">How It Works</span>
+                <span class="arch-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="arch-08" class="arch-panel md:col-span-12" data-arch="xpens">
+            <div class="arch-panel-inner"><div class="arch-mount"></div></div>
+          </div>
+        </article>
+
+        <!-- Project 07: NGRS Complaint Router -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="ai fullstack" data-aos="fade-up">
+          <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">07 · Support Automation</p>
               <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
                 OpenAI · LangChain · ChromaDB · Django · Express · MongoDB
               </p>
@@ -1306,11 +1614,11 @@
           <div class="md:col-span-8">
             <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">NGRS Complaint Router</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
-              Conversational grievance pipeline: an LLM agent interviews the complainant, files a structured record, and semantically routes it to the best-matched bank officer, with no manual triage.
+              Automated complaint assistant that interviews users, logs structured tickets, and assigns each complaint to the best-matched bank officer with no manual sorting.
             </p>
 
             <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
-              90% Classification Accuracy · -70% Manual Triaging · 1,000+ Simulated Tickets
+              90% Classification Accuracy · 70% Less Manual Sorting · 1,000+ Simulated Tickets
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -1320,9 +1628,9 @@
                 </a>
               </div>
 
-              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion transition-colors cursor-pointer"
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
                       aria-expanded="false" aria-controls="arch-03">
-                <span class="arch-toggle-text">Explore Architecture</span>
+                <span class="arch-toggle-text">How It Works</span>
                 <span class="arch-toggle-icon" aria-hidden="true"></span>
               </button>
             </div>
@@ -1333,11 +1641,11 @@
           </div>
         </article>
 
-        <!-- Project 04: Realtime Chat -->
-        <article class="project-item py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="fullstack" data-aos="fade-up">
+        <!-- Project 08: Realtime Chat -->
+        <article class="project-item py-8 sm:py-10 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-tags="fullstack" data-aos="fade-up">
           <div class="md:col-span-4 md:pr-6 md:border-r md:border-hairline flex flex-col justify-between gap-4">
             <div>
-              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">04 / REALTIME</p>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink font-medium">08 · Real-Time Messaging</p>
               <p class="font-mono text-[11px] text-muted mt-3 leading-relaxed">
                 Next.js 16 · React 19 · Redux Toolkit · WebSockets · Firebase
               </p>
@@ -1347,11 +1655,11 @@
           <div class="md:col-span-8">
             <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-[-0.01em] mb-2">Realtime Chat</h3>
             <p class="text-sm sm:text-[15px] text-muted leading-relaxed mb-4">
-              Low-latency messaging with Firestore-backed persistence, short-lived JWT cookie sessions with silent refresh, and a WebSocket push channel wired straight into Redux.
+              Fast messaging app with saved chat history, automatic session refresh, and instant message delivery over WebSockets.
             </p>
 
             <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink bg-surface border border-hairline px-3.5 py-2 rounded-sm inline-block mb-5">
-              -40% Event Latency · Persistent Sessions
+              40% Faster Message Delivery · Persistent Sessions
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -1361,9 +1669,9 @@
                 </a>
               </div>
 
-              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion transition-colors cursor-pointer"
+              <button type="button" class="arch-toggle font-mono text-xs uppercase tracking-[0.06em] text-ink hover:text-vermilion cursor-pointer"
                       aria-expanded="false" aria-controls="arch-04">
-                <span class="arch-toggle-text">Explore Architecture</span>
+                <span class="arch-toggle-text">How It Works</span>
                 <span class="arch-toggle-icon" aria-hidden="true"></span>
               </button>
             </div>
@@ -1379,42 +1687,50 @@
 
     <div class="hairline-reveal"></div>
 
-    <!-- SECTION 03: RECOGNITION & TRACK RECORD -->
-    <section id="recognition" data-section-label="04 / RECOGNITION" class="py-16 sm:py-20 scroll-mt-16">
+    <!-- SECTION 03: AWARDS & ACHIEVEMENTS -->
+    <section id="recognition" data-section-label="Awards" class="py-16 sm:py-20 scroll-mt-16">
       <div class="mb-10 sm:mb-12" data-aos="fade-up">
-        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">03 / Track Record</p>
-        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Hackathons &amp; Competitive Programming</h2>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">Awards</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Hackathons &amp; Coding</h2>
       </div>
 
       <div class="overflow-x-auto" data-aos="fade-up" data-aos-delay="80">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse tabular-nums">
           <thead>
             <tr class="border-t border-b border-hairline font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
               <th class="py-3.5 pr-4 font-normal">Event</th>
               <th class="py-3.5 px-4 font-normal">Result</th>
-              <th class="py-3.5 pl-4 font-normal">Context</th>
+              <th class="py-3.5 pl-4 font-normal">Project / Details</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-hairline text-sm sm:text-[15px]">
             <tr class="hover:bg-subtle/70 transition-colors">
               <td class="py-4 pr-4 font-medium text-ink">Adobe National Hackathon (IIT Delhi)</td>
-              <td class="py-4 px-4 font-mono text-xs text-vermilion font-medium whitespace-nowrap">2nd Runner-Up</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block font-mono text-xs text-vermilion font-medium px-2.5 py-1 border border-vermilion/30 bg-surface rounded-sm">2nd Runner-Up</span>
+              </td>
               <td class="py-4 pl-4 text-muted">NL-to-SQL Query Generator</td>
             </tr>
             <tr class="hover:bg-subtle/70 transition-colors">
               <td class="py-4 pr-4 font-medium text-ink">SAP National Hackathon</td>
-              <td class="py-4 px-4 font-mono text-xs text-ink font-medium whitespace-nowrap">Top 10 Finalist</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block font-mono text-xs text-ink font-medium px-2.5 py-1 border border-hairlineStrong bg-surface rounded-sm">Top 10 Finalist</span>
+              </td>
               <td class="py-4 pl-4 text-muted">SmartSeal Verification System</td>
             </tr>
             <tr class="hover:bg-subtle/70 transition-colors">
               <td class="py-4 pr-4 font-medium text-ink">GDSC Nationwide Hackathon</td>
-              <td class="py-4 px-4 font-mono text-xs text-ink font-medium whitespace-nowrap">Top 20 Finalist</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block font-mono text-xs text-ink font-medium px-2.5 py-1 border border-hairlineStrong bg-surface rounded-sm">Top 20 Finalist</span>
+              </td>
               <td class="py-4 pl-4 text-muted">QuizzCraft</td>
             </tr>
             <tr class="hover:bg-subtle/70 transition-colors">
               <td class="py-4 pr-4 font-medium text-ink">LeetCode</td>
-              <td class="py-4 px-4 font-mono text-xs text-ink font-medium whitespace-nowrap">Peak Rating 1703</td>
-              <td class="py-4 pl-4 text-muted">300+ Algorithmic Problems (C++)</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block font-mono text-xs text-ink font-medium px-2.5 py-1 border border-hairlineStrong bg-surface rounded-sm">Peak Rating 1703</span>
+              </td>
+              <td class="py-4 pl-4 text-muted">300+ Coding Problems Solved (C++)</td>
             </tr>
           </tbody>
         </table>
@@ -1423,47 +1739,49 @@
 
     <div class="hairline-reveal"></div>
 
-    <!-- SECTION 04: TECHNICAL STACK -->
-    <section id="stack" data-section-label="05 / STACK" class="py-16 sm:py-20 scroll-mt-16">
+    <!-- SECTION 04: SKILLS -->
+    <section id="stack" data-section-label="Skills" class="py-16 sm:py-20 scroll-mt-16">
       <div class="mb-10 sm:mb-12" data-aos="fade-up">
-        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">04 / Capabilities</p>
-        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Technical Stack</h2>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-2">Skills</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal tracking-[-0.01em]">Tools &amp; Technologies</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 border-t border-hairline">
         <div class="py-7 md:pr-8 md:border-r border-b md:border-b-0 border-hairline" data-aos="fade-up" data-aos-delay="50">
           <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-ink font-medium mb-4">Frontend</h3>
-          <ul class="space-y-2 text-sm sm:text-[15px] text-muted">
-            <li>React.js</li>
-            <li>TypeScript</li>
-            <li>JavaScript (ES6+)</li>
-            <li>Tailwind CSS</li>
-            <li>HTML5 &amp; CSS3</li>
-            <li>Redux / AsyncThunk</li>
+          <ul class="flex flex-wrap gap-2">
+            <li class="stack-tag">React.js &amp; Next.js</li>
+            <li class="stack-tag">TypeScript</li>
+            <li class="stack-tag">JavaScript (ES6+)</li>
+            <li class="stack-tag">Tailwind CSS</li>
+            <li class="stack-tag">Redux / AsyncThunk</li>
+            <li class="stack-tag">Chrome Extensions (MV3)</li>
           </ul>
         </div>
 
         <div class="py-7 md:px-8 md:border-r border-b md:border-b-0 border-hairline" data-aos="fade-up" data-aos-delay="120">
-          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-ink font-medium mb-4">Backend &amp; Infrastructure</h3>
-          <ul class="space-y-2 text-sm sm:text-[15px] text-muted">
-            <li>Node.js &amp; Express.js</li>
-            <li>PostgreSQL &amp; MySQL</li>
-            <li>MongoDB &amp; Redis</li>
-            <li>Docker</li>
-            <li>WebSockets (Socket.IO)</li>
-            <li>JWT Auth &amp; REST APIs</li>
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-ink font-medium mb-4">Backend &amp; Databases</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="stack-tag">Node.js &amp; Express.js</li>
+            <li class="stack-tag">FastAPI (Python)</li>
+            <li class="stack-tag">Prisma ORM</li>
+            <li class="stack-tag">PostgreSQL &amp; MySQL</li>
+            <li class="stack-tag">MongoDB &amp; Redis</li>
+            <li class="stack-tag">Docker &amp; Cloudflare Workers</li>
+            <li class="stack-tag">WebSockets (Socket.IO)</li>
+            <li class="stack-tag">JWT Auth &amp; REST APIs</li>
           </ul>
         </div>
 
         <div class="py-7 md:pl-8" data-aos="fade-up" data-aos-delay="190">
-          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-ink font-medium mb-4">AI &amp; Retrieval</h3>
-          <ul class="space-y-2 text-sm sm:text-[15px] text-muted">
-            <li>Python</li>
-            <li>LLMs &amp; RAG Pipelines</li>
-            <li>FAISS Vector Search</li>
-            <li>SentenceTransformers</li>
-            <li>Semantic Search</li>
-            <li>GROQ &amp; OpenAI APIs</li>
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-ink font-medium mb-4">AI &amp; Search</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="stack-tag">Python</li>
+            <li class="stack-tag">LLMs &amp; RAG Pipelines</li>
+            <li class="stack-tag">FAISS Vector Search</li>
+            <li class="stack-tag">SentenceTransformers</li>
+            <li class="stack-tag">Semantic Search</li>
+            <li class="stack-tag">Gemini, GROQ &amp; OpenAI APIs</li>
           </ul>
         </div>
       </div>
@@ -1472,18 +1790,18 @@
     <div class="hairline-reveal"></div>
 
     <!-- SECTION 05: EDUCATION & CONTACT FOOTER -->
-    <footer id="contact" data-section-label="06 / CONTACT" class="py-16 sm:py-20 scroll-mt-16">
+    <footer id="contact" data-section-label="Contact" class="py-16 sm:py-20 scroll-mt-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-14 border-b border-hairline" data-aos="fade-up">
         <div class="md:col-span-6 md:pr-8 md:border-r md:border-hairline">
-          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-3">05 / Education</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-3">Education</p>
           <h3 class="text-lg font-semibold text-ink">B.Tech in Computer Science</h3>
           <p class="text-sm sm:text-[15px] text-muted mt-1">GL Bajaj Institute of Technology and Management</p>
-          <p class="font-mono text-xs text-muted mt-2">2022 — 2026</p>
+          <p class="font-mono text-xs text-muted mt-2 tabular-nums">2022 — 2026</p>
         </div>
 
         <div class="md:col-span-6 md:pl-4 flex flex-col justify-between gap-5">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-3">Direct Contact</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-vermilion mb-3">Contact</p>
             <div class="flex flex-wrap items-center gap-3">
               <a href="mailto:sriaryans99@gmail.com" class="editorial-link text-base sm:text-lg font-medium text-ink">
                 sriaryans99@gmail.com
@@ -1493,14 +1811,19 @@
                 <span class="copy-label">Copy</span>
               </button>
             </div>
-            <p class="font-mono text-xs text-muted mt-2">+91 9616505987</p>
+            <p class="font-mono text-xs text-muted mt-2">
+              <a href="tel:+919616505987" class="editorial-link hover:text-ink transition-colors">+91 9616505987</a>
+            </p>
           </div>
 
-          <div class="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+          <div class="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-ink">
+              Resume <span class="arrow-ne">↗</span>
+            </a>
             <a href="https://github.com/Aryansrivastava07" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-ink">
               GitHub <span class="arrow-ne">↗</span>
             </a>
-            <a href="https://linkedin.com/in/aryan-srivastava-4a9l6259" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-ink">
+            <a href="https://www.linkedin.com/in/aryan-srivastava-4a1916259/" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-ink">
               LinkedIn <span class="arrow-ne">↗</span>
             </a>
           </div>
@@ -1510,7 +1833,7 @@
       <!-- Colophon -->
       <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
         <span>© 2026 Aryan Srivastava</span>
-        <span>Built with plain HTML, CSS &amp; JS. No templates.</span>
+        <span>Built with HTML, CSS &amp; JavaScript.</span>
       </div>
     </footer>
 
@@ -1518,7 +1841,7 @@
 
   <!-- Subtle Copy Confirmation Toast -->
   <div id="copy-toast" role="status" aria-live="polite"
-       class="fixed bottom-5 right-5 z-70 bg-invertBg text-invertText font-mono text-xs uppercase tracking-[0.08em] px-4 py-2.5 rounded-sm shadow-sm opacity-0 pointer-events-none transition-opacity duration-200">
+       class="fixed bottom-5 right-5 z-[70] bg-invertBg text-invertText font-mono text-xs uppercase tracking-[0.08em] px-4 py-2.5 rounded-sm shadow-sm opacity-0 pointer-events-none transition-opacity duration-200">
     Email copied to clipboard
   </div>
 
@@ -2293,6 +2616,392 @@
             { t: 'In-process socket registry', why: 'There is no broker to run and delivery is a Map lookup.', cost: 'It only works on one instance. Scaling out needs Redis pub/sub or a managed realtime service.' },
           ],
         },
+
+        /* ======================= REFILL ======================= */
+        refill: {
+          fig: 'Fig. 05',
+          name: 'Refill',
+          headline: 'From saved hiring posts to a 1-click morning queue.',
+          summary: 'A full-stack TypeScript job workspace (React + Express + Prisma + PostgreSQL) paired with a Manifest V3 Chrome extension and GitHub Actions cron scheduler. Saved hiring Reels, job URLs, and ATS postings are normalized into a prioritized morning action queue with encrypted user Gemini keys and ATS form autofill.',
+          repo: 'https://github.com/Aryansrivastava07/Refill',
+          repoLabel: 'Refill',
+          stats: [
+            ['3', 'Surfaces (web, API, MV3 extension)'],
+            ['AES-256', 'GCM encrypted BYOK Gemini keys'],
+            ['7d', 'Revocable httpOnly DB sessions'],
+            ['2x/day', 'GitHub Actions crawl & digest cron'],
+          ],
+          bands: [
+            'Clients & triggers',
+            'API · Express + TypeScript',
+            'Data & external AI',
+          ],
+          nodes: [
+            { id: 'web', b: 0, x: 40, w: 260, label: 'REFILL WEB APP', sub: 'Queue · LiveLeads · Personal · Connections',
+              role: 'The main React + Vite workspace where users upload a PDF/DOCX/TXT resume, configure integrations, review live leads, and work through their morning queue.',
+              points: [
+                'Supports uploading resumes (up to 4 MiB), pasting job URLs/clips, and managing 1-click Gmail compose links.',
+                'Includes a demo mode and personal authenticated workspaces backed by revocable 7-day sessions.',
+              ],
+              files: ['web/src/App.tsx', 'web/src/LiveLeads.tsx', 'web/src/Personal.tsx', 'web/src/Connections.tsx'] },
+            { id: 'ext', b: 0, x: 350, w: 260, label: 'CHROME EXTENSION (MV3)', sub: 'Greenhouse · Lever · Ashby autofill',
+              role: 'A lightweight Manifest V3 companion extension that authenticates with a scoped extension token and fills supported ATS application forms in one click.',
+              points: [
+                'Uses a hashed scoped token (`extensionTokenHash`) instead of sharing browser cookies across origins.',
+                'Targets Greenhouse, Lever, and Ashby application fields directly from `CandidateProfile`.',
+              ],
+              files: ['extension/manifest.json', 'extension/content.js', 'extension/popup.js'] },
+            { id: 'cron', b: 0, x: 660, w: 260, label: 'GITHUB ACTIONS CRON', sub: '11 PM crawl · 9 AM IST digest',
+              role: 'External scheduler avoiding free-tier server sleep so nightly crawls and morning digests fire reliably.',
+              points: [
+                'Calls `/api/cron/nightly-crawl` and `/api/cron/morning-digest` authenticated with `X-Cron-Secret`.',
+              ],
+              files: ['.github/workflows/scheduler.yml'] },
+
+            { id: 'auth', b: 1, x: 40, w: 200, label: 'AUTH & SESSIONS', sub: 'httpOnly cookies · revocable',
+              role: 'Manages user accounts, hashed session tokens, and scoped extension auth.',
+              points: [
+                'Stores `tokenHash` in `Session` table with 7-day expiry so individual sessions can be revoked.',
+              ],
+              files: ['api/src/routes/auth.ts', 'api/src/middleware/*'] },
+            { id: 'ws', b: 1, x: 270, w: 250, core: true, label: 'WORKSPACE & QUEUE API', sub: 'leads · resume · queue · Gmail URLs',
+              role: 'Core Express + Zod handlers powering lead capture, resume parsing, deduplication, and queue prioritization.',
+              points: [
+                'Deduplicates leads per `scopeKey` (`global` or `userId`) using a normalized `company|role|url` hash.',
+                'Builds 1-click Gmail Compose deep links instead of requiring risky SMTP or Gmail app passwords.',
+              ],
+              files: ['api/src/routes/workspace.ts', 'api/src/scrapers/*', 'api/src/lib/llmJson.ts'] },
+            { id: 'integ', b: 1, x: 550, w: 185, label: 'INTEGRATIONS', sub: 'AES-256-GCM BYOK keys',
+              role: 'Encrypts user-supplied Gemini API keys at rest and links Telegram via 6-digit one-time codes.',
+              points: [
+                'Uses `iv:tag:ciphertext` AES-256-GCM format in `api/src/lib/crypto.ts`.',
+              ],
+              files: ['api/src/routes/integrations.ts', 'api/src/routes/telegram.ts', 'api/src/lib/crypto.ts'] },
+            { id: 'cronapi', b: 1, x: 765, w: 155, label: 'CRON ROUTES', sub: 'X-Cron-Secret guard',
+              role: 'Runs nightly job discovery crawls and 9 AM IST morning queue digests.',
+              points: [],
+              files: ['api/src/routes/cron.ts'] },
+
+            { id: 'pg', b: 2, x: 40, w: 380, core: true, label: 'POSTGRESQL · PRISMA', sub: 'User · Session · CandidateProfile · JobLead · QueueItem',
+              role: 'Relational source of truth across users, parsed candidate profiles, global/personal leads, and queue state.',
+              points: [
+                'Tracks `digestTimeIst` and `lastDigestDay` per user to prevent duplicate morning digests.',
+              ],
+              files: ['api/prisma/schema.prisma'] },
+            { id: 'gemini', b: 2, x: 450, w: 225, label: 'GEMINI API', sub: 'resume parse · match · drafts',
+              role: 'Structured JSON extraction with fence-stripping sanitization and Zod schema validation.',
+              points: [],
+              files: ['api/src/lib/llmJson.ts'] },
+            { id: 'tg', b: 2, x: 705, w: 215, label: 'TELEGRAM & GMAIL', sub: 'digest alerts · compose links',
+              role: 'Delivers morning action queue notifications and pre-filled outreach drafts without SMTP credentials.',
+              points: [],
+              files: [] },
+          ],
+          edges: [
+            { from: 'web', to: 'auth', label: 'httpOnly session' },
+            { from: 'web', to: 'ws', label: 'leads · queue · resume' },
+            { from: 'web', to: 'integ', label: 'save Gemini key' },
+            { from: 'ext', to: 'ws', label: 'autofill profile fetch' },
+            { from: 'cron', to: 'cronapi', label: 'X-Cron-Secret', kind: 'async' },
+            { from: 'auth', to: 'pg', label: 'sessions · users' },
+            { from: 'ws', to: 'pg', label: 'leads · queue · profile' },
+            { from: 'ws', to: 'gemini', label: 'extract & rank', dir: 'duplex' },
+            { from: 'integ', to: 'pg', label: 'encrypted key · link code' },
+            { from: 'cronapi', to: 'pg', label: 'crawl & queue sweep' },
+            { from: 'cronapi', to: 'tg', label: 'morning digest', kind: 'async' },
+          ],
+          overview: [
+            'Instead of blind auto-applying, Refill separates discovery from execution: a nightly GitHub Actions cron and manual URL/Reel capture feed a curated morning queue.',
+            'Security is built around least privilege: user Gemini keys are encrypted with AES-256-GCM, the Chrome extension uses a hashed scoped token, and emails open via Gmail Compose URLs with zero SMTP secrets.',
+            'Resilient LLM parsing strips markdown fences and validates every model response through Zod before saving leads or candidate profiles to PostgreSQL.',
+          ],
+          traces: [
+            { name: 'Capture a hiring post & autofill',
+              steps: [
+                { t: 'Submit post', n: ['web', 'ws'], e: [['web', 'ws']], d: 'The user pastes a job URL, caption, or MP4 clip into the web workspace.' },
+                { t: 'Decrypt key & parse', n: ['ws', 'integ', 'gemini'], e: [['ws', 'gemini']], d: 'The API decrypts the user’s BYOK Gemini key in memory and extracts role, company, and application links into Zod-validated JSON.' },
+                { t: 'Deduplicate & queue', n: ['ws', 'pg'], e: [['ws', 'pg']], d: 'A normalized `company|role|url` hash avoids duplicates and inserts both a `JobLead` and `QueueItem` into Postgres.' },
+                { t: '1-click ATS autofill', n: ['ext', 'ws', 'pg'], e: [['ext', 'ws'], ['ws', 'pg']], d: 'Opening Greenhouse, Lever, or Ashby triggers the MV3 extension to pull `CandidateProfile` and fill fields in one click.' },
+              ] },
+          ],
+          model: [
+            { name: 'User', note: 'auth & BYOK keys', fields: [
+              ['geminiApiKeyEnc', 'AES-256-GCM iv:tag:ciphertext'],
+              ['extensionTokenHash', 'scoped token for MV3 extension'],
+              ['digestTimeIst', 'default "09:00"'],
+            ] },
+            { name: 'JobLead · QueueItem', note: 'deduplicated workspace', fields: [
+              ['ownerId · scopeKey', 'null="global" or userId'],
+              ['targetRoles · skills', 'matched against CandidateProfile'],
+            ] },
+          ],
+          decisions: [
+            { t: 'Gmail Compose links over SMTP', why: 'Eliminates storing OAuth refresh tokens or app passwords while letting the user review every referral email before sending.', cost: 'Requires one manual click in Gmail instead of background sending.' },
+            { t: 'External GitHub Actions cron', why: 'Avoids missed scheduled jobs when free-tier API instances spin down from inactivity.', cost: 'Depends on a shared `X-Cron-Secret` header and GitHub runner timing.' },
+          ],
+        },
+
+        /* ======================= INSTACLIP ======================= */
+        instaclip: {
+          fig: 'Fig. 06',
+          name: 'InstaClip',
+          headline: 'Natural-language search over saved short-form video.',
+          summary: 'A FastAPI + Prisma + PostgreSQL pipeline that ingests shared Instagram Reels, transcribes speech and on-screen notes with Whisper, OCR, and Gemini 2.5 Flash, and embeds every clip for hybrid vector + keyword search across mobile and desktop.',
+          repo: 'https://github.com/Aryansrivastava07/insta-clip',
+          repoLabel: 'insta-clip',
+          stats: [
+            ['FastAPI', 'Python async + background workers'],
+            ['Gemini 2.5', 'Speech, OCR & summary extraction'],
+            ['Hybrid', 'Vector similarity + keyword rank'],
+            ['Prisma PG', 'Cloud Postgres persistence'],
+          ],
+          bands: [
+            'Clients & Ingestion',
+            'Backend · FastAPI + Python',
+            'Database & Multimodal AI',
+          ],
+          nodes: [
+            { id: 'ui', b: 0, x: 40, w: 260, label: 'WEB & MOBILE UI', sub: 'Semantic search · playback · tags',
+              role: 'Responsive frontend for querying saved Reels in plain English from phone or desktop.',
+              points: ['Displays extracted summaries, transcripts, on-screen text, and original clip links.'],
+              files: ['frontend/*'] },
+            { id: 'share', b: 0, x: 350, w: 260, label: 'REEL INGESTION', sub: 'Dummy IG account · URL · collector',
+              role: 'Ingests Reels shared to a dedicated dummy Instagram account or pasted by URL without touching personal credentials.',
+              points: ['Uses session-cookie sync and Playwright/yt-dlp extraction with duplicate shortcode checks.'],
+              files: ['backend/ig_sync.py', 'backend/collector.py'] },
+            { id: 'ext', b: 0, x: 660, w: 260, label: 'JOB & AUTOFILL TOOLS', sub: 'Career openings · workspace sync',
+              role: 'Optional companion modules turning saved career Reels into tracked job openings and autofill data.',
+              points: [],
+              files: ['autofill-extension/*', 'backend/job_automation.py'] },
+
+            { id: 'api', b: 1, x: 40, w: 250, core: true, label: 'FASTAPI ROUTER', sub: 'JWT auth · reels · search · background',
+              role: 'Entrypoint orchestrating auth, user settings, background ingestion, and search endpoints.',
+              points: ['Delegates heavy video processing off the request thread using `BackgroundTasks` and threadpools.'],
+              files: ['backend/main.py', 'backend/auth.py'] },
+            { id: 'proc', b: 1, x: 330, w: 290, label: 'MEDIA PROCESSOR', sub: 'yt-dlp · ffmpeg · Whisper · tesserocr',
+              role: 'Downloads video streams, extracts audio and frames, and runs multimodal analysis.',
+              points: ['Combines local media tools (`imageio-ffmpeg`, `pywhispercpp`, `tesserocr`) with Gemini analysis.'],
+              files: ['backend/processor.py', 'backend/media_text.py'] },
+            { id: 'search', b: 1, x: 660, w: 260, label: 'HYBRID SEARCH', sub: 'Cosine similarity + keyword match',
+              role: 'Ranks Reels by blending embedding cosine similarity with keyword overlap across summaries, transcripts, and tags.',
+              points: [],
+              files: ['backend/search.py'] },
+
+            { id: 'pg', b: 2, x: 40, w: 410, core: true, label: 'POSTGRESQL · PRISMA', sub: 'User · Reel · embeddings · JobWorkspace',
+              role: 'Stores users, extracted Reel metadata, transcripts, JSON embeddings, and collector shares.',
+              points: ['Unique index on `(user_id, reel_id)` prevents re-indexing already processed Reels.'],
+              files: ['prisma/schema.prisma', 'backend/database.py'] },
+            { id: 'gemini', b: 2, x: 490, w: 430, label: 'GEMINI 2.5 FLASH', sub: 'speech · on-screen text · summary · embeddings',
+              role: 'Generates structured summaries, tags, and embedding vectors for conceptual search.',
+              points: [],
+              files: ['backend/enricher.py'] },
+          ],
+          edges: [
+            { from: 'ui', to: 'api', label: 'search · browse · settings' },
+            { from: 'share', to: 'api', label: 'new Reel webhook / sync', kind: 'async' },
+            { from: 'ext', to: 'api', label: 'workspace sync' },
+            { from: 'api', to: 'proc', label: 'background process', kind: 'async' },
+            { from: 'api', to: 'search', label: 'query(text)' },
+            { from: 'proc', to: 'gemini', label: 'analyze & embed', dir: 'duplex' },
+            { from: 'proc', to: 'pg', label: 'save Reel + vector' },
+            { from: 'search', to: 'pg', label: 'fetch user embeddings' },
+          ],
+          overview: [
+            'Saved social videos are normally unsearchable black boxes. InstaClip indexes what is spoken, written on screen, and implied into PostgreSQL.',
+            'Ingestion runs asynchronously: `yt-dlp` and `ffmpeg` prepare the clip, Gemini 2.5 Flash extracts transcripts, OCR notes, summaries, and embeddings, and `Reel` rows are stored idempotently.',
+            'Queries combine semantic vector similarity with exact keyword signals so both fuzzy concepts and exact tool names rank accurately.',
+          ],
+          traces: [
+            { name: 'Index & search a Reel',
+              steps: [
+                { t: 'Ingest Reel', n: ['share', 'api'], e: [['share', 'api']], d: 'A Reel shared to the dummy account is picked up and queued by FastAPI.' },
+                { t: 'Extract & analyze', n: ['api', 'proc', 'gemini'], e: [['api', 'proc'], ['proc', 'gemini']], d: 'Video audio/frames are processed and sent to Gemini 2.5 Flash for transcript, on-screen text, tags, and embedding generation.' },
+                { t: 'Persist to Postgres', n: ['proc', 'pg'], e: [['proc', 'pg']], d: 'The structured `Reel` row and embedding vector are saved under `(user_id, reel_id)`.' },
+                { t: 'Natural language query', n: ['ui', 'api', 'search', 'pg'], e: [['ui', 'api'], ['api', 'search'], ['search', 'pg']], d: 'Typing "quick pasta sauce" scores all saved clips by vector + keyword relevance and returns the exact clip.' },
+              ] },
+          ],
+          model: [
+            { name: 'Reel', note: 'unique (user_id, reel_id)', fields: [
+              ['summary · transcript', 'spoken & core takeaway text'],
+              ['on_screen_text · tags', 'OCR notes + JSON tag array'],
+              ['embedding', 'JSON vector for semantic search'],
+            ] },
+          ],
+          decisions: [
+            { t: 'Cloud Postgres via Prisma over local SQLite/disk', why: 'Allows stateless container deploys on Render/cloud hosts without managing persistent disk volumes.', cost: 'Stores embeddings as JSON strings and computes similarity in Python.' },
+            { t: 'Dummy account cookie sync', why: 'Isolates personal Instagram credentials from the indexing pipeline.', cost: 'Requires periodic session refresh if Instagram invalidates the dummy cookie.' },
+          ],
+        },
+
+        /* ======================= GLASSTAB ======================= */
+        glasstab: {
+          fig: 'Fig. 07',
+          name: 'GlassTab',
+          headline: 'Offline-first Chrome cockpit with edge-proxied Gemini AI.',
+          summary: 'A React 18 + Tailwind CSS Manifest V3 Chrome New Tab extension (also deployable as a guest web app) with 0ms blur-up wallpapers, draggable widgets, Speed Dial folders, Firebase cloud sync, and a Cloudflare Worker AI proxy.',
+          repo: 'https://github.com/Aryansrivastava07/GlassTab',
+          repoLabel: 'GlassTab',
+          stats: [
+            ['MV3', 'Chrome extension + guest web build'],
+            ['0ms', 'Offline-first instant tab render'],
+            ['6', 'Edge AI modes via Cloudflare Worker'],
+            ['React 18', 'Draggable widgets & Speed Dial'],
+          ],
+          bands: [
+            'Browser Tab · React 18 + Chrome MV3',
+            'Cloudflare Edge & Firebase Sync',
+            'Gemini 3.8 Flash',
+          ],
+          nodes: [
+            { id: 'dash', b: 0, x: 40, w: 280, core: true, label: 'GLASS COCKPIT UI', sub: '0ms wallpapers · draggable widgets',
+              role: 'Renders immediately on every new tab with frosted-glass widgets, world clock, notes/todos, and daily motion/photo wallpapers.',
+              points: ['Dual Vite build (`build` for extension, `build:guest` for web demo).'],
+              files: ['src/App.jsx', 'src/components/*', 'vite.config.js'] },
+            { id: 'dock', b: 0, x: 360, w: 260, label: 'SPEED DIAL & FOCUS', sub: 'Drag folders · autocomplete · focus',
+              role: 'Organizes bookmarks into drag-and-drop Speed Dial folders and tracks daily priority focus.',
+              points: ['Resets daily focus automatically at local midnight alongside daily wallpaper rotation.'],
+              files: ['src/hooks/*', 'src/utils/*'] },
+            { id: 'local', b: 0, x: 660, w: 260, label: 'OFFLINE STORE', sub: 'chrome.storage / localStorage cache',
+              role: 'Ensures zero network wait when opening a new tab by reading local state first and syncing asynchronously.',
+              points: [],
+              files: ['src/services/*', 'src/context/*'] },
+
+            { id: 'worker', b: 1, x: 40, w: 420, core: true, label: 'CLOUDFLARE WORKER PROXY', sub: 'Verify Firebase ID token · route AI features',
+              role: 'Edge proxy verifying Google/Firebase JWTs before forwarding requests for chat, attachments, web search, images, voice, or widget generation.',
+              points: ['Validates `aud`, `iss`, `exp`, and verifies the ID token with Google Identity Toolkit before spending AI quota.'],
+              files: ['ai-worker/worker.js', 'ai-worker/wrangler.toml'] },
+            { id: 'fbauth', b: 1, x: 500, w: 420, label: 'FIREBASE AUTH & FIRESTORE', sub: 'Google sign-in · multi-device widget sync',
+              role: 'Synchronizes widget layouts, Speed Dial folders, and notes across devices when signed in.',
+              points: [],
+              files: ['src/firebase.js', 'firestore.rules'] },
+
+            { id: 'gemini', b: 2, x: 180, w: 600, label: 'GEMINI 3.8 FLASH', sub: 'chat · attachments · web search · voice · custom widgets',
+              role: 'Powers the built-in assistant directly inside the New Tab workspace without exposing API keys in the extension bundle.',
+              points: [],
+              files: [] },
+          ],
+          edges: [
+            { from: 'dash', to: 'local', label: '0ms read / write' },
+            { from: 'dock', to: 'local', label: 'folders · focus state' },
+            { from: 'dash', to: 'worker', label: 'Bearer ID token + prompt' },
+            { from: 'local', to: 'fbauth', label: 'async cloud sync', kind: 'async', dir: 'duplex' },
+            { from: 'worker', to: 'fbauth', label: 'verify ID token' },
+            { from: 'worker', to: 'gemini', label: 'proxied AI request', dir: 'duplex' },
+          ],
+          overview: [
+            'New Tab pages fail if they wait on the network. GlassTab renders from local storage in 0ms and syncs widget state with Firestore in the background.',
+            'Because Chrome extension bundles are inspectable by anyone, Gemini requests never carry raw API keys on the client — they pass a Firebase ID token to a Cloudflare Worker.',
+            'The same React codebase compiles both as a downloadable Manifest V3 `.zip` extension and a guest web preview hosted on Cloudflare Workers.',
+          ],
+          traces: [
+            { name: 'Ask AI from a new tab',
+              steps: [
+                { t: 'Instant open', n: ['dash', 'local'], e: [['dash', 'local']], d: 'Opening a tab paints cached wallpaper, Speed Dial folders, and widgets immediately.' },
+                { t: 'Edge auth', n: ['dash', 'worker', 'fbauth'], e: [['dash', 'worker'], ['worker', 'fbauth']], d: 'Sending a chat prompt attaches the Firebase ID token; the Cloudflare Worker validates claims and verifies the token with Google.' },
+                { t: 'Gemini response', n: ['worker', 'gemini'], e: [['worker', 'gemini']], d: 'The Worker routes the request (`chat`, `web-search`, `widget`, etc.) to Gemini and streams/returns the result cleanly.' },
+              ] },
+          ],
+          model: [
+            { name: 'ai-worker features', note: 'Cloudflare Worker', fields: [
+              ['allowed features', 'chat · attachment · web-search · gemini-image · voice · widget'],
+              ['auth check', 'Firebase JWT claims + Identity Toolkit lookup'],
+            ] },
+          ],
+          decisions: [
+            { t: 'Cloudflare Worker in front of Gemini', why: 'Keeps the Gemini API key server-side at the edge while authenticating extension users via Firebase ID tokens.', cost: 'Requires an active Firebase sign-in for edge-proxied AI quota.' },
+            { t: 'Dual extension + guest web build', why: 'Visitors can test the full cockpit immediately in any browser before installing the `.zip` extension.', cost: 'Storage adapters must support both `chrome.storage` and web `localStorage`.' },
+          ],
+        },
+
+        /* ======================= X-PENS ======================= */
+        xpens: {
+          fig: 'Fig. 08',
+          name: 'X-pens',
+          headline: 'Natural-language & bank SMS expense tracking with Prisma.',
+          summary: 'A React + TypeScript + Express + Prisma + SQLite expense tracker that logs spending from conversational messages, multi-currency bill splits, or forwarded Android bank debit SMS webhooks, backed by a normalized Tag schema and Recharts analytics.',
+          repo: 'https://github.com/Aryansrivastava07/X-pens',
+          repoLabel: 'X-pens',
+          stats: [
+            ['4', 'Prisma tables (Expense, Tag, ExpenseTag, Setting)'],
+            ['Dual NLP', 'Gemini AI + offline heuristic parser'],
+            ['SMS Hook', 'POST /api/webhook/sms for Android'],
+            ['Multi-CCY', 'INR · USD · EUR · GBP · AED splits'],
+          ],
+          bands: [
+            'Inputs & UI · React + TypeScript',
+            'API & Parsing · Express',
+            'Database · Prisma + SQLite',
+          ],
+          nodes: [
+            { id: 'chatui', b: 0, x: 40, w: 280, label: 'CONVERSATIONAL UI', sub: 'Chat logging · Tag dropdown · Recharts',
+              role: 'WhatsApp-style quick entry combined with interactive tag filtering, inline tag creation, and spending charts.',
+              points: ['Zero mock data on startup; supports instant light and dark themes.'],
+              files: ['src/App.tsx', 'src/components/*'] },
+            { id: 'sms', b: 0, x: 360, w: 260, label: 'BANK SMS PARSER', sub: 'Copy-paste + MacroDroid / Tasker',
+              role: 'Parses debit alerts from SBI, HDFC, ICICI, Axis, Chase, and UPI either pasted in-app or forwarded from Android.',
+              points: [],
+              files: ['src/services/*', 'src/utils/*'] },
+            { id: 'split', b: 0, x: 660, w: 260, label: 'SPLITS & CURRENCIES', sub: 'Shared bills · multi-currency text',
+              role: 'Extracts user share from split bills ("Split 1500 dinner with 3 friends, my share 500 via GPay").',
+              points: [],
+              files: ['src/types/*'] },
+
+            { id: 'api', b: 1, x: 40, w: 270, core: true, label: 'EXPRESS REST API', sub: '/api/expenses · /api/tags · /api/settings',
+              role: 'Serves CRUD operations for expenses, custom color-coded tags, and settings.',
+              points: ['Seeds 9 default tags into Prisma when the database starts empty.'],
+              files: ['server/index.ts'] },
+            { id: 'hook', b: 1, x: 350, w: 270, label: 'SMS WEBHOOK', sub: 'POST /api/webhook/sms',
+              role: 'Dedicated endpoint for MacroDroid or Tasker rules on Android to push real-time bank debit SMS into SQLite.',
+              points: [],
+              files: ['server/index.ts'] },
+            { id: 'nlp', b: 1, x: 660, w: 260, label: 'HYBRID PARSER', sub: 'Gemini AI + offline regex/NLP fallback',
+              role: 'Uses Gemini when an API key is configured, and falls back seamlessly to an offline heuristic NLP engine.',
+              points: ['Auto-matches known `Tag` records from Prisma based on message keywords.'],
+              files: ['src/utils/*', 'server/index.ts'] },
+
+            { id: 'db', b: 2, x: 140, w: 680, core: true, label: 'PRISMA ORM · SQLITE', sub: 'Expense · Tag · ExpenseTag (many-to-many) · Setting',
+              role: 'Zero-config local relational database storing expenses, merchants, payment methods, raw input, and normalized tags.',
+              points: ['Cascade deletes keep `ExpenseTag` join rows clean when expenses or tags are removed.'],
+              files: ['prisma/schema.prisma'] },
+          ],
+          edges: [
+            { from: 'chatui', to: 'nlp', label: 'natural language entry' },
+            { from: 'split', to: 'nlp', label: 'share & currency cues' },
+            { from: 'chatui', to: 'api', label: 'CRUD expenses & tags' },
+            { from: 'sms', to: 'hook', label: 'POST /api/webhook/sms', kind: 'async' },
+            { from: 'nlp', to: 'api', label: 'structured expense + tags' },
+            { from: 'api', to: 'db', label: 'Prisma queries' },
+            { from: 'hook', to: 'db', label: 'insert SMS expense' },
+          ],
+          overview: [
+            'Logging expenses fails when forms have too many fields. X-pens accepts casual sentences or bank SMS alerts and extracts amount, currency, merchant, payment method, and tags automatically.',
+            'Tags live in a dedicated many-to-many `Tag` + `ExpenseTag` schema in Prisma rather than comma-separated strings, enabling instant tag creation and color-coded filtering.',
+            'An Android MacroDroid/Tasker webhook (`POST /api/webhook/sms`) lets incoming bank debit notifications write straight to the local Prisma SQLite database.',
+          ],
+          traces: [
+            { name: 'Log an expense from text or SMS',
+              steps: [
+                { t: 'Input arrives', n: ['chatui', 'sms'], e: [], d: 'User types "Spent 450 groceries at Blinkit" or Android forwards a bank debit SMS to `/api/webhook/sms`.' },
+                { t: 'Parse & match tags', n: ['nlp', 'hook'], e: [['chatui', 'nlp'], ['sms', 'hook']], d: 'Gemini AI (or the offline heuristic NLP fallback) extracts amount, merchant, payment method, and matches existing `Tag` rows.' },
+                { t: 'Save relationally', n: ['api', 'db'], e: [['nlp', 'api'], ['api', 'db'], ['hook', 'db']], d: 'Express inserts the `Expense` and linked `ExpenseTag` rows via Prisma, updating Recharts analytics immediately.' },
+              ] },
+          ],
+          model: [
+            { name: 'Expense', note: 'prisma/schema.prisma', fields: [
+              ['amount · currency', 'Float · default "INR"'],
+              ['category · merchant · paymentMethod', 'extracted metadata'],
+              ['rawInput', 'original natural text or SMS'],
+            ] },
+            { name: 'Tag · ExpenseTag', note: 'many-to-many', fields: [
+              ['name · color', 'unique tag name + hex pill color'],
+              ['@@unique([expenseId, tagId])', 'cascading join table'],
+            ] },
+          ],
+          decisions: [
+            { t: 'Dedicated Tag & ExpenseTag tables', why: 'Normalized join rows support multi-tag filtering, dynamic inline tag creation, and consistent color pills without string splitting.', cost: 'Requires nested Prisma `include`/`create` queries instead of a flat column.' },
+            { t: 'Offline heuristic NLP alongside Gemini', why: 'Expense logging keeps working immediately with zero API key or internet access, while Gemini boosts accuracy on complex phrasing.', cost: 'Two parsing paths must produce the same normalized expense shape.' },
+          ],
+        },
       };
 
       /* ---------------------------------------------------------
@@ -3009,6 +3718,8 @@
       const themeLabel = document.getElementById('theme-toggle-label');
       const iconSun = document.getElementById('icon-sun');
       const iconMoon = document.getElementById('icon-moon');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      let themeSwitchTimer = null;
 
       function syncThemeUI(theme) {
         const isDark = theme === 'dark';
@@ -3016,6 +3727,7 @@
         if (iconSun) iconSun.classList.toggle('hidden', !isDark);
         if (iconMoon) iconMoon.classList.toggle('hidden', isDark);
         if (themeBtn) themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#111110' : '#f7f6f2');
       }
 
       syncThemeUI(htmlEl.getAttribute('data-theme') || 'light');
@@ -3024,6 +3736,9 @@
         themeBtn.addEventListener('click', () => {
           const current = htmlEl.getAttribute('data-theme') || 'light';
           const next = current === 'dark' ? 'light' : 'dark';
+          document.body.classList.add('theme-switching');
+          clearTimeout(themeSwitchTimer);
+          themeSwitchTimer = setTimeout(() => document.body.classList.remove('theme-switching'), 380);
           htmlEl.setAttribute('data-theme', next);
           try {
             localStorage.setItem('dossier-theme', next);
@@ -3038,20 +3753,24 @@
       const hamburgerBtn = document.getElementById('hamburger-btn');
       const menuOverlay = document.getElementById('fullscreen-menu');
       const menuLinks = document.querySelectorAll('.menu-link');
-      const menuCloseBtn = document.getElementById('menu-close-btn');
-      const menuCloseExtras = document.querySelectorAll('[data-menu-close]');
 
       function setMenuState(open) {
         if (!hamburgerBtn || !menuOverlay) return;
         const wasOpen = menuOverlay.classList.contains('is-open');
+        if (open && !wasOpen) {
+          const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+          htmlEl.style.setProperty('--scrollbar-comp', scrollbarWidth + 'px');
+        } else if (!open && wasOpen) {
+          htmlEl.style.removeProperty('--scrollbar-comp');
+        }
         hamburgerBtn.classList.toggle('is-open', open);
         menuOverlay.classList.toggle('is-open', open);
         document.body.classList.toggle('menu-open', open);
         hamburgerBtn.setAttribute('aria-expanded', String(open));
         hamburgerBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         menuOverlay.setAttribute('aria-hidden', String(!open));
-        if (open && !wasOpen && menuCloseBtn) {
-          setTimeout(() => menuCloseBtn.focus({ preventScroll: true }), 300);
+        if (open && !wasOpen && menuLinks.length) {
+          setTimeout(() => menuLinks[0].focus({ preventScroll: true }), 320);
         } else if (!open && wasOpen && menuOverlay.contains(document.activeElement)) {
           hamburgerBtn.focus({ preventScroll: true });
         }
@@ -3062,9 +3781,6 @@
           const isOpen = menuOverlay.classList.contains('is-open');
           setMenuState(!isOpen);
         });
-
-        if (menuCloseBtn) menuCloseBtn.addEventListener('click', () => setMenuState(false));
-        menuCloseExtras.forEach((btn) => btn.addEventListener('click', () => setMenuState(false)));
 
         menuLinks.forEach((link) => {
           link.addEventListener('click', () => setMenuState(false));
@@ -3078,34 +3794,12 @@
       }
 
       /* ---------------------------------------------------------
-         4. Live IST Clock in Full-Screen Menu
-      --------------------------------------------------------- */
-      const clockEl = document.getElementById('ist-clock');
-      function updateISTClock() {
-        if (!clockEl) return;
-        try {
-          const now = new Date();
-          const formatted = new Intl.DateTimeFormat('en-IN', {
-            timeZone: 'Asia/Kolkata',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false,
-          }).format(now);
-          clockEl.textContent = formatted + ' IST';
-        } catch (e) {
-          clockEl.textContent = new Date().toLocaleTimeString() + ' IST';
-        }
-      }
-      updateISTClock();
-      setInterval(updateISTClock, 1000);
-
-      /* ---------------------------------------------------------
-         5. Reading Progress Bar & Live Section Indicator
+         4. Reading Progress Bar & Live Section Indicator
       --------------------------------------------------------- */
       const progressBar = document.getElementById('reading-progress');
       const sectionLabelEl = document.getElementById('live-section-label');
       const trackedSections = Array.from(document.querySelectorAll('[data-section-label]'));
+      const headerNavLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
 
       function handleScroll() {
         // Reading progress
@@ -3116,16 +3810,25 @@
           progressBar.style.width = pct + '%';
         }
 
-        // Live section indicator
-        if (sectionLabelEl && trackedSections.length) {
+        // Live section indicator + desktop header nav highlight
+        if (trackedSections.length) {
           const pos = window.scrollY + 140;
-          let activeLabel = trackedSections[0].getAttribute('data-section-label');
+          let activeSection = trackedSections[0];
           trackedSections.forEach((sec) => {
             if (sec.offsetTop <= pos) {
-              activeLabel = sec.getAttribute('data-section-label');
+              activeSection = sec;
             }
           });
-          sectionLabelEl.textContent = activeLabel;
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+            activeSection = trackedSections[trackedSections.length - 1];
+          }
+          if (sectionLabelEl) {
+            sectionLabelEl.textContent = activeSection.getAttribute('data-section-label');
+          }
+          const activeId = activeSection.id;
+          headerNavLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('data-nav-section') === activeId);
+          });
         }
       }
 
@@ -3133,7 +3836,7 @@
       handleScroll();
 
       /* ---------------------------------------------------------
-         6. Animated Hairline Dividers & Count-Up Metrics
+         5. Animated Hairline Dividers & Count-Up Metrics
       --------------------------------------------------------- */
       const hairlines = document.querySelectorAll('.hairline-reveal');
       const countEls = document.querySelectorAll('.count-up');
@@ -3178,7 +3881,7 @@
       }
 
       /* ---------------------------------------------------------
-         7. Project Filter Tabs with Sliding Vermilion Indicator
+         6. Project Filter Tabs with Sliding Vermilion Indicator
       --------------------------------------------------------- */
       const filterTabs = document.querySelectorAll('.filter-tab');
       const projectItems = document.querySelectorAll('.project-item');
@@ -3193,6 +3896,12 @@
       const initialActiveTab = document.querySelector('.filter-tab[aria-selected="true"]');
       if (initialActiveTab) {
         moveFilterIndicator(initialActiveTab);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            const current = document.querySelector('.filter-tab[aria-selected="true"]');
+            moveFilterIndicator(current);
+          });
+        }
         window.addEventListener('resize', () => {
           const current = document.querySelector('.filter-tab[aria-selected="true"]');
           moveFilterIndicator(current);
@@ -3217,6 +3926,7 @@
             const shouldShow = filter === 'all' || tags.includes(filter);
             item.style.display = shouldShow ? '' : 'none';
           });
+          if (typeof AOS !== 'undefined') AOS.refresh();
         });
       });
 
@@ -3234,7 +3944,7 @@
           const isOpen = panel.classList.toggle('is-open');
           btn.setAttribute('aria-expanded', String(isOpen));
           const label = btn.querySelector('.arch-toggle-text');
-          if (label) label.textContent = isOpen ? 'Close Architecture' : 'Explore Architecture';
+          if (label) label.textContent = isOpen ? 'Hide Details' : 'How It Works';
           btn.classList.toggle('text-vermilion', isOpen);
           btn.classList.toggle('text-ink', !isOpen);
 
